@@ -1,0 +1,4 @@
+/* Unstarted and paused sessions use the same seated tea pose as breaks. */
+#app .floatToy5 #focusToggle .timerPose10[data-pose="idle"]{
+  background-position:100% center;
+}
