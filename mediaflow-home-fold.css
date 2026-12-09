@@ -1,0 +1,13 @@
+
+.homeDash5 > .daily6{margin:0;min-width:0}
+#app .homeDash5 .daily6 h2{font-size:19px;margin:0}
+.homeDash5 .daily6 .flex{gap:9px}
+.homeDash5 .daily6 #dailyReload6{flex:none}
+.todayMore16{margin:10px 0 0}
+.todayMore16 summary{
+  cursor:pointer;padding:7px 9px;border:1px solid var(--rule);border-radius:7px;
+  color:var(--wine-dark);background:#fbf1e6;font-size:13px;font-weight:700;
+}
+.todayMore16 summary:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.todayMore16:not([open]) .todayMoreClose16,.todayMore16[open] .todayMoreOpen16{display:none}
+.todayMore16[open] summary{margin-bottom:4px}
