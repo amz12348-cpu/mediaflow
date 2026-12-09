@@ -1,0 +1,39 @@
+
+/* Keep the dashboard tools above the fold without squashing the cover subjects. */
+#app .cover4{
+  height:clamp(174px,15vw,222px);
+  min-height:0;
+  aspect-ratio:auto;
+  background:linear-gradient(109deg,#f3dcd1 0%,#fff3df 39%,#fff1dc 65%,#e8c4bd 100%);
+}
+#app .cover4 .warmHero7{background-size:0;filter:saturate(.84)}
+#app .cover4 .warmHero7::before,#app .cover4 .warmHero7::after{
+  content:"";position:absolute;inset-block:0;width:33%;background-image:inherit;background-size:auto 100%;background-repeat:no-repeat;
+}
+#app .cover4 .warmHero7::before{left:0;background-position:left center;mask-image:linear-gradient(90deg,#000 57%,transparent)}
+#app .cover4 .warmHero7::after{right:0;background-position:right center;mask-image:linear-gradient(270deg,#000 57%,transparent)}
+#app .cover4 .coverCopy4 h2{font-size:clamp(26px,3.5vw,50px)}
+#app .cover4 .coverCopy4 p{font-size:clamp(16px,1.85vw,23px)}
+.brandMark4 .reelMark9{width:24px;height:23px;position:relative;display:block;color:#fff4de}
+.reelMark9::before{
+  content:"";position:absolute;left:1px;top:8px;width:22px;height:14px;
+  border:1.5px solid currentColor;border-radius:2px;
+}
+.reelMark9::after{
+  content:"";position:absolute;left:1px;top:3px;width:22px;height:5px;
+  border:1px solid currentColor;border-radius:1px;transform:rotate(-12deg);transform-origin:left center;
+  background:repeating-linear-gradient(126deg,currentColor 0 3px,transparent 3px 6px);
+}
+.reelMark9 i{
+  display:block;position:absolute;top:12px;left:10px;width:0;height:0;
+  border-top:3px solid transparent;border-bottom:3px solid transparent;border-left:5px solid currentColor;
+}
+#loginPanel .brandMark4{background:#702d3a}
+@media(max-width:760px){
+  #app .cover4{height:auto;padding-top:clamp(76px,24vw,148px)}
+  #app .cover4 .coverImage4{height:clamp(82px,27vw,159px);aspect-ratio:auto}
+  #app .cover4 .warmHero7{background-size:cover;background-position:center 29%}
+  #app .cover4 .warmHero7::before,#app .cover4 .warmHero7::after{display:none}
+  #app .cover4 .coverCopy4 h2{font-size:clamp(24px,6.5vw,32px)}
+  #app .cover4 .coverCopy4 p{font-size:15px}
+}
