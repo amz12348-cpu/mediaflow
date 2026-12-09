@@ -1,0 +1,75 @@
+
+body{background:#f7f0e3}
+.wall5{position:fixed;inset:0;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(8,1fr);place-items:center;overflow:hidden;pointer-events:none;z-index:-1;font-size:clamp(18px,3vw,41px);opacity:.095;filter:grayscale(.6)}
+.wall5 span:nth-child(3n){transform:rotate(-22deg)}.wall5 span:nth-child(3n+1){transform:rotate(17deg) translateY(12px)}
+body:has(.wall5){isolation:isolate}
+:root{--wine:#8b2729;--wine-dark:#681d22;--rule:#d7c8b6;--panel:#fffaf0;--subtle:#eee3d1}
+#app .cover4{position:relative;grid-template-columns:1fr;min-height:194px;background:#eddfc9;color:#20191a;isolation:isolate;border:1px solid var(--rule)}
+#app .coverCopy4{margin-left:22%;width:54%;padding:21px 18px;align-self:center;z-index:2;text-align:center;background:linear-gradient(90deg,transparent,#f6ead5e6 18%,#f6ead5ee 82%,transparent)}
+#app .coverCopy4 h2{color:#211b18;font:800 clamp(26px,4.5vw,61px)/1.11 Georgia,"Noto Serif TC",serif;margin:5px 0;letter-spacing:-.045em}
+#app .coverCopy4 p{color:#77262a;font-size:clamp(16px,2.4vw,28px)}
+#app .coverCopy4 time{color:#67272a;letter-spacing:.1em}
+.coverImage4.collage5{position:absolute;inset:0;background:none;z-index:0}
+.collage5 img:first-child{left:0;width:36%;height:100%;object-position:center 47%;filter:saturate(.78) sepia(.21)}
+.collage5 img:nth-child(2){width:18%;height:96%;left:auto;right:0;top:6%;transform:rotate(7deg) translate(3%,-1%);border:6px solid #fff2d8;box-shadow:0 4px 12px #41251b65;object-position:center}
+.collage5 img:nth-child(3){width:17%;height:89%;left:auto;right:13%;top:3%;transform:rotate(-8deg);border:6px solid #fbefda;box-shadow:0 4px 12px #41251b70;object-position:center}
+.collage5::after{background:linear-gradient(90deg,transparent 23%,#efdfc980 38%,#efdfc960 67%,transparent 77%)}
+.props5{position:absolute;z-index:1;right:3%;bottom:5%;font-size:clamp(16px,3.3vw,44px);filter:drop-shadow(1px 2px 2px #28170755);white-space:nowrap;transform:rotate(-8deg)}
+#app>.top{margin-bottom:16px}
+#app .brandMark4{background:#27211f;color:#ffefcd;box-shadow:inset 0 -4px #9b3334}
+.desk5{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,1fr);gap:15px;align-items:start}
+.desk5 .box5,.clientBox5{background:#fffaf0f2;border:1px solid var(--rule);border-radius:9px;padding:14px;min-width:0}
+.desk5 .box5 .todayHeading4{align-items:center}
+#app .desk5 h2,#app .clientBox5 h2{font-size:19px;margin:0}
+.desk5 .todayHeading4{padding-bottom:8px}
+.desk5 .box5 .tools{margin-top:7px}
+#app .desk5 .box5 button,#app .clientBox5 button{font-size:12px;min-height:31px;padding:4px 8px}
+.desk5 .overview4{margin:0}
+.homeDash5{display:grid;grid-template-rows:auto auto;gap:15px}
+.homeTimeline5{display:grid;grid-template-columns:minmax(100px,1.8fr) repeat(7,minmax(21px,1fr));gap:3px;align-items:center;font-size:11px}
+.homeTimeline5>span{text-align:center;color:var(--muted)}
+.homeTimeline5 .homeName5{text-overflow:ellipsis;overflow:hidden;white-space:nowrap;grid-column:1;font-size:12px;text-align:left;font-weight:650;padding:6px 0}
+.homeTimeline5 i{height:12px;border-radius:4px;background:var(--track5,#de9a78)}
+.homeMini5{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+#app .homeMini5 button{border:0;background:transparent;position:relative;font-size:12px;padding:0;min-height:25px}
+#app .homeMini5 button.isToday5{background:var(--wine);color:#fff}
+.homeMini5 button.has5::after{content:"";position:absolute;bottom:2px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:#c48138}
+.clientBox5{margin-top:15px}.clientLinks5{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+#app .clientLinks5 button{background:#f3e6d1;color:var(--wine-dark)}
+#app .overview4{margin:12px 0 14px}
+#app .cal2{grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:clamp(88px,8vw,112px);grid-template-rows:32px;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+#app .cal2 .calHead5{display:grid;place-items:center;background:#efe2ce;font-weight:700}
+#app .cal2 .calBlank5{background:#f0e6d7}
+#app .cal2 button[data-day]{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;min-height:0;min-width:0;margin:0;padding:10px;border-radius:0;font-size:18px;overflow:hidden}
+#app .cal2 button small{font-size:12px;line-height:1.1;margin-top:6px}
+#app .timeline{grid-template-columns:minmax(210px,2fr) repeat(var(--days,7),minmax(42px,1fr));min-width:calc(210px + var(--days,7)*45px);gap:3px}
+#app .timeline>div{font-size:13px;min-height:34px}
+#app .timeline .task3{display:grid;gap:4px;align-content:center;padding:8px 10px;min-height:58px;min-width:0;background:#fffaf0bb}
+.task3 strong,.task3 small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.task3 strong{font-size:15px}.task3 small{font-size:13px;color:var(--muted)}
+#app .timeline .bar3{min-height:18px;background:var(--track5,#a74b47);height:20px}
+#app .timeline .done3{background:#74927a}
+.personJobs5{margin:14px 0;padding:12px;border:1px solid var(--rule);border-radius:7px;background:#fffaf0}
+.personJobs5 h3{margin:0 0 8px}.entry3 .itemEdit5{white-space:nowrap}
+@media(max-width:800px){#app .cal2{grid-auto-rows:67px;grid-template-rows:28px}#app .cal2 button[data-day]{font-size:15px;padding:5px}#app .cal2 button small{font-size:10px}.desk5{grid-template-columns:minmax(0,1fr)}#app .cover4{min-height:147px}#app .coverCopy4{padding:17px 6px}}
+/* The figurine is the floating control. Its settings open underneath. */
+#app .floatToy5,#app .floatToy5.compact{background:transparent;border:0;box-shadow:none;border-radius:0;padding:0;overflow:visible;width:min(208px,calc(100vw - 20px));display:flex;flex-direction:column;align-items:center}
+#app .floatToy5.compact{width:105px}
+#app .floatToy5 #focusToggle{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding:0;background:transparent;border:0;width:105px;height:105px;min-height:0;cursor:grab;touch-action:none;user-select:none}
+#app .floatToy5 #focusToggle:active{cursor:grabbing}
+.floatToy5 .toyStage4{position:absolute;left:50%;top:0;transform:translateX(-50%);width:101px;height:81px;overflow:visible;background:none;box-shadow:none;pointer-events:none}
+.floatToy5 .toyStage4::before,.floatToy5 .toyBase4{display:none}
+.floatToy5 .toyStage4 .toyCat4{transform:scale(.76);transform-origin:center 3px}
+.floatToy5 .toyEar4{height:47%;top:-18%;border-radius:74% 14% 54% 35%}
+.floatToy5 .toyCue5{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#332622;color:#fff6e7;padding:5px 10px;border-radius:20px;font-size:14px;box-shadow:0 3px 8px #38231c45;font-variant-numeric:tabular-nums}
+#app .floatToy5 #focusMini{display:inline}
+#app .floatToy5 #focusChevron{font-size:14px}
+#app .floatToy5 #focusBody{width:100%;overflow:auto;max-height:calc(100dvh - 135px);padding:8px 10px;background:#fff8e8;color:#2f221d;border:1px solid #dfc3a8;border-radius:12px;margin-top:5px;box-shadow:0 6px 18px #38231c35}
+#app .floatToy5 #focusBody button,#app .floatToy5 #focusBody select{font-size:12px;padding:4px 6px;min-height:30px}
+#app .floatToy5 #focusClock{margin:0 0 5px;font-size:23px;color:#742930}
+#app .floatToy5 #focusStatus{color:#773026}
+
+.pickle5{width:1em;height:1em;border-radius:50%;background:radial-gradient(circle at 33% 30%,#634724 0 8%,transparent 9%),radial-gradient(circle at 67% 31%,#634724 0 8%,transparent 9%),radial-gradient(circle at 52% 52%,#634724 0 9%,transparent 10%),radial-gradient(circle at 35% 72%,#634724 0 8%,transparent 9%),radial-gradient(circle at 68% 70%,#634724 0 8%,transparent 9%),#ddaa24;border:1px solid #926724}
+@media(max-width:800px){.desk5>.box5{grid-row:1}.desk5 .homeDash5{grid-row:2}}
+#app .floatToy5 #focusToggle{height:117px}
+.floatToy5 .toyStage4 .toyCat4{transform:translateX(-4px) scale(.72)}
