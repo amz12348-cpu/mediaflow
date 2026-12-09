@@ -1,0 +1,33 @@
+
+#app .floatToy5.compact{width:92px;background:none;border:0;box-shadow:none}
+#app .floatToy5.compact #focusToggle{height:94px;display:grid;place-items:center;padding:0}
+#app .floatToy5.compact #focusToggle .timerPose10{width:91px;height:91px;filter:drop-shadow(0 3px 3px #3f2b2640)}
+#app .floatToy5.compact #focusToggle .toyCue5{display:none}
+.taskCards13{display:grid;gap:9px}
+.taskCard13{display:grid;grid-template-columns:minmax(0,1fr) minmax(185px,auto);gap:8px 16px;align-items:center;background:#fffaf2;border:1px solid var(--rule);border-radius:10px;padding:11px 13px}
+.taskCard13 h3{font-size:16px;margin:0 0 3px;overflow-wrap:anywhere}
+.taskCard13 p{margin:0;color:#6f5e54;font-size:13px}
+.taskCard13 .taskActions13{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.taskCard13 .taskActions13 select{width:auto;max-width:100%}
+.taskCard13 .late13{color:#872e39;font-weight:700}
+.taskSummary13{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.taskSummary13 span{border-radius:18px;background:#f6e6de;color:#71333b;padding:5px 10px;font-size:13px}
+#app .workEntry13{background:#fff9ef;padding:10px 13px;border:1px solid var(--rule);border-radius:10px;margin:12px 0}
+.workEntry13 summary,.planner13 summary,.csvGuide13 summary{cursor:pointer;font-weight:700}
+#app .workEntry13 #workForm{margin:9px 0 0}
+.taskEmpty13{background:#fff9ef;padding:12px;border:1px solid var(--rule);border-radius:8px}
+#app .taskCheck13{border-radius:50%;width:30px;height:30px;min-height:30px!important;min-width:30px!important;padding:0!important;color:var(--wine);border:1px solid var(--rule);background:#fffaf3}
+#app .taskCheck13:hover{background:#f3e3da}
+#app .timeline button.ganttSlot13{border:0;min-height:38px;padding:0;line-height:1;border-radius:3px;background:#f4eee6}
+#app .timeline button.ganttSlot13.inRange13{background:var(--track13,#ba776d);color:#261a16}
+#app .timeline button.ganttSlot13:hover,#app .timeline button.ganttSlot13:focus-visible{outline:2px solid var(--wine);outline-offset:-2px}
+#app .timeline .task3{min-height:40px}
+#app .timeline .ganttSlot13 > span{opacity:.7}
+.csvGuide13,.planner13{margin:12px 0;padding:10px 12px;border:1px solid var(--rule);border-radius:9px;background:#fffaf2}
+.planRows13{list-style:none;padding:0;display:grid;gap:6px;margin:7px 0}
+.planRows13 li{display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:start;padding:6px 8px;border-radius:6px;background:#f5e9df}
+.planRows13 .rest13{background:#edf1e8;color:#42543e}
+.planRows13 strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+#planPrompt13{width:100%;min-height:125px;margin-top:8px}
+#csvReview13 .importScroll13{overflow:auto;max-height:40vh}
+@media(max-width:680px){.taskCard13{grid-template-columns:1fr}.taskCard13 .taskActions13 select{min-width:105px}#app .timeline button.ganttSlot13{min-height:36px}}
