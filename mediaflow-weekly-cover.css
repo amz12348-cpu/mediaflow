@@ -1,0 +1,21 @@
+
+#app .cover4[data-cover-day]{
+  height:auto;min-height:142px;max-height:222px;aspect-ratio:var(--weekly-ratio,6/1);
+  background:var(--weekly-fill,linear-gradient(109deg,#f2ded3,#fff4e4 50%,#ebc4bb));
+}
+#app .cover4[data-cover-day] .warmHero7{
+  background-image:var(--weekly-atlas);background-size:100% var(--weekly-height);
+  background-position:center var(--weekly-position);filter:none;
+}
+#app .cover4[data-cover-day] .warmHero7::before,#app .cover4[data-cover-day] .warmHero7::after{display:none}
+#app .cover4[data-cover-day] .collage5::after{
+  background:radial-gradient(ellipse 31% 77% at 50% 49%,#fff3e355,#fff0dd00 96%);
+}
+@media(max-width:760px){
+  #app .cover4[data-cover-day]{min-height:0;max-height:none;aspect-ratio:auto;padding-top:0}
+  #app .cover4[data-cover-day] .coverImage4{
+    position:relative;inset:auto;order:-1;width:100%;height:auto;
+    aspect-ratio:var(--weekly-ratio,6/1);mask-image:linear-gradient(#000 80%,transparent);
+  }
+  #app .cover4[data-cover-day] .coverCopy4{margin-top:-3px;padding-bottom:11px}
+}
