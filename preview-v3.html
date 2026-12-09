@@ -92,10 +92,14 @@ body{background:var(--paper);color:var(--ink);padding-bottom:88px}
 @media(max-width:760px){#app,#loginPanel{padding:13px 15px}#app{display:grid;grid-template-columns:minmax(0,1fr)}#app>.top{flex-wrap:wrap;gap:12px;margin-bottom:9px;padding-bottom:13px}#app .top .actions{justify-content:flex-start}#app .top .actions button{font-size:12px;min-height:33px;padding:5px 8px}#profile{font-size:11px}#app .nav2{grid-column:1;grid-row:auto;position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;border:0;padding:3px 0 12px}#app .nav2 button{justify-content:center;text-align:center;gap:0;padding:6px 3px;font-size:12px;white-space:nowrap;min-height:34px}#app .nav2 .nav-icon4{display:none}#app>.panel,#app>#status3{grid-column:1}.cover4{min-height:146px;grid-template-columns:1fr minmax(100px,.6fr)}.coverCopy4{padding:17px}.overview4{margin:13px 0 17px}.overview4>div{padding:8px 10px}.overview4 strong{font-size:31px}.overview4 span{font-size:12px}.todayHeading4 h2{font-size:20px}.todayHeading4 button{font-size:12px}.todayRow4{gap:8px}.todayDue4{white-space:normal}.loginCard4{padding:23px;margin:5vh auto}}
 @media(max-width:360px){#app .nav2 button{font-size:11px}.coverCopy4 h2{white-space:nowrap}.coverCopy4{padding:12px}}
 </style>
-<link rel="stylesheet" href="./focus-figurine.css"><link rel="stylesheet" href="./mediaflow-editorial.css"><link rel="stylesheet" href="./mediaflow-warm-mascot.css"><link rel="stylesheet" href="./mediaflow-cover-rabbit.css"><link rel="stylesheet" href="./mediaflow-compact-cover.css"><link rel="stylesheet" href="./mediaflow-timer-poses.css"><link rel="stylesheet" href="./mediaflow-weekly-cover.css"><link rel="stylesheet" href="./mediaflow-weekly-cover-studio.css"><link rel="stylesheet" href="./mediaflow-weekly-cover-sports.css"><link rel="stylesheet" href="./mediaflow-weekly-cover-life.css"><link rel="stylesheet" href="./mediaflow-weekly-cover-rose.css"><link rel="stylesheet" href="./mediaflow-weekly-cover-pickle.css"><link rel="stylesheet" href="./mediaflow-timer-two-poses.css"></head><body><div class="wall5" id="wall5" aria-hidden="true"></div><section class="wrap" id="loginPanel"><div class="loginCard4"><div class="brand4"><span class="brandMark4" aria-hidden="true"><span class="reelMark9"><i></i></span></span><div><h1>團隊帳號登入</h1><p>MediaFlow · V3.0</p></div></div><form id="loginForm" onsubmit="return false"><p><label for="email">電子郵件</label><input id="email" type="email" placeholder="Email" required autocomplete="username"></p><p><label for="password">密碼</label><input id="password" type="password" placeholder="密碼" required autocomplete="current-password"></p><button class="primary" id="loginBtn" disabled>登入</button></form><p id="loginMessage" role="status">正在初始化登入服務…</p></div></section><main class="wrap hidden" id="app"><header class="top"><div class="brand4"><span class="brandMark4" aria-hidden="true"><span class="reelMark9"><i></i></span></span><div><h1>自媒體工作台</h1><p>MediaFlow · V3.0</p></div></div><div class="actions"><span id="profile" class="muted"></span><button id="logoutBtn">登出</button><button id="refreshBtn">重新整理</button><button id="exportBtn">匯出備份</button><button id="importBtn" class="hidden">匯入備份</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"><button class="primary" id="addBtn">＋ 新增影片</button></div></header><nav class="nav2" id="nav2"><button data-page="home"><span class="nav-icon4" aria-hidden="true">◈</span><span>今日總覽</span></button><button data-page="video"><span class="nav-icon4" aria-hidden="true">▣</span><span>影片管理</span></button><button data-page="work"><span class="nav-icon4" aria-hidden="true">✓</span><span>工作待辦</span></button><button data-page="timeline"><span class="nav-icon4" aria-hidden="true">≋</span><span>甘特圖</span></button><button data-page="calendar"><span class="nav-icon4" aria-hidden="true">▦</span><span>行事曆</span></button><button data-page="people"><span class="nav-icon4" aria-hidden="true">◎</span><span>人員工作量</span></button><button data-page="hours"><span class="nav-icon4" aria-hidden="true">◷</span><span>工時</span></button><button data-page="social"><span class="nav-icon4" aria-hidden="true">▥</span><span>成效確認</span></button></nav><section class="panel" id="home2"><div class="cover4"><div class="coverCopy4"><time id="today2"></time><h2>自媒體工作台</h2><p>The Daily Edit</p></div><div class="coverImage4 collage5"><div class="warmHero7" role="img" aria-label="穿戴墨鏡與酒紅配件的貓咪，搭配匹克球與羽球"></div></div></div><div class="overview4" id="overview4"></div><div class="desk5"><div class="homeDash5"><section class="box5"><div class="todayHeading4"><h2>本週專案進度</h2><button data-go5="timeline">開啟甘特圖</button></div><div class="homeTimeline5" id="homeTimeline5"></div><p class="muted hidden" id="homeTimelineEmpty5">本週目前沒有工作安排</p></section><section class="box5"><div class="todayHeading4"><h2>行事曆 <small id="homeMonth5"></small></h2><button data-go5="calendar">開啟行事曆</button></div><div class="homeMini5" id="homeMini5"></div></section></div><section class="box5"><div class="todayHeading4"><h2>今日工作與待辦</h2><button id="quickRefresh">更新今日工作</button></div><div class="tools quick4"><input id="quickTitle" aria-label="快速新增今日待辦" placeholder="快速新增今日待辦" maxlength="300"><button id="quickAdd" class="primary">新增今日待辦</button></div><p id="quickMessage" role="status"></p><div id="todayRows"></div><div class="pursuits4"><span>快速新增行程</span><button data-topic4="匹克球">匹克球</button><button data-topic4="羽球">羽球</button><button data-topic4="財務">財務</button></div></section></div><section class="daily6" aria-labelledby="dailyTitle6"><div class="flex"><h2 id="dailyTitle6">我的每日待辦與排程</h2><button id="dailyReload6">更新摘要</button></div><div id="dailyBody6" role="status"></div></section><section class="clientBox5 hidden" id="clientBox5"><h2>品牌專案快速入口</h2><div class="clientLinks5" id="clientLinks5"></div></section></section><section class="panel hidden" id="timeline2"><h2>Gantt / 工作甘特圖</h2><div class="tools"><label>日期 <input type="date" id="ganttDate"></label><label>檢視 <select id="ganttScale"><option value="week">週</option><option value="month">月</option></select></label><label>負責人 <select id="ganttPerson"></select></label><button id="ganttBack" aria-label="上一期">‹</button><button id="ganttToday">回到今日</button><button id="ganttNext" aria-label="下一期">›</button></div><p id="ganttRange" class="muted"></p><div class="scroll"><div class="timeline" id="timelineRows"></div></div></section><section class="panel hidden" id="calendar2"><div class="flex"><h2>Calendar / 行事曆</h2></div><div class="tools"><label>月份 <input type="month" id="calMonth"></label><label>分類 <select id="eventFilter"></select></label><button class="primary" id="newEvent">新增行程</button><button id="calWorkNew5">新增工作待辦</button></div><p class="muted">連按日期兩下可新增工作待辦。</p><div class="cal2" id="calGrid"></div><h2 id="calDay"></h2><div id="calEvents"></div></section><section class="panel" id="videoStats"><div id="stats" class="stats"></div><div class="flex" style="margin-top:12px"><span class="muted">上片完成率</span><strong id="rate">0%</strong></div><div style="background:#e9edf6;height:7px;border-radius:10px;margin-top:8px"><div id="bar" style="height:100%;background:#345edb;width:0%;border-radius:10px"></div></div></section><section class="panel" id="videoPanel"><div id="editor" class="hidden"><h2 id="editorTitle">快速新增影片</h2><div class="formgrid"><div><label for="title">影片名稱</label><input id="title"></div><div><label for="client">客戶名稱</label><input id="client" list="clients"><datalist id="clients"></datalist></div><div><label for="owner">負責人</label><input id="owner" list="owners"><datalist id="owners"></datalist></div><div><label for="startDate">開始日期</label><input id="startDate" type="date"></div><div><label for="due">截止日期</label><input id="due" type="date"></div></div><div class="actions" style="margin-top:14px"><button class="primary" id="saveBtn">儲存影片</button><button id="cancelBtn">取消</button><button id="deleteBtn" class="danger hidden">刪除影片</button></div></div><div class="tools"><input id="month" type="month" aria-label="月份"><select id="clientFilter" aria-label="客戶篩選"><option value="all">全部客戶</option></select><input id="search" placeholder="搜尋影片、負責人" aria-label="搜尋"><select id="sort" aria-label="排序"><option value="priority">優先處理</option><option value="date">截止日期</option><option value="recent">最新新增</option></select></div><div class="flex"><h2>影片工作清單</h2><span id="count" class="muted"></span></div><div class="scroll"><table><thead><tr><th style="min-width:170px">影片名稱</th><th style="min-width:110px">客戶</th><th style="min-width:110px">負責人</th><th style="min-width:145px">開始日期</th><th style="min-width:145px">截止日期</th><th style="min-width:145px">工作狀態</th><th style="min-width:120px">快速操作</th></tr></thead><tbody id="rows"></tbody></table></div><div id="message" class="message" role="status" aria-live="polite"></div><p class="foot">資料儲存於 Supabase。重新整理可取得團隊最新資料。V1.4 本機資料不會自動移轉，請保留原始備份。</p></section><section class="panel" id="workPanel"><div class="flex"><h2>人員工作安排 · 待辦事項</h2><button id="workReload">更新待辦</button></div><div class="stats" id="workStats"></div><form id="workForm" class="tools"><input id="workTitle" placeholder="工作名稱" required maxlength="300"><input id="workOwner" placeholder="負責人" list="workPeople" required maxlength="100"><datalist id="workPeople"></datalist><input id="workStart" type="date" aria-label="開始日期"><input id="workDue" type="date" required aria-label="截止日期"><button class="primary" type="submit" id="workSave">新增待辦</button><button type="button" id="workCancel" class="hidden">取消編輯</button></form><div class="tools"><select id="workFilter" aria-label="負責人篩選"><option value="">全部人員</option></select><select id="workStatusFilter" aria-label="狀態篩選"><option value="">全部狀態</option><option>待處理</option><option>進行中</option><option>已完成</option></select></div><div class="scroll"><table style="min-width:600px"><thead><tr><th>工作名稱</th><th>負責人</th><th>開始日期</th><th>截止日期</th><th>狀態</th><th>操作</th></tr></thead><tbody id="workRows"></tbody></table></div><p id="workMessage" role="status" class="message"></p><button id="workExport">匯出待辦備份</button></section>
+<link rel="stylesheet" href="./focus-figurine.css"><link rel="stylesheet" href="./mediaflow-editorial.css"><link rel="stylesheet" href="./mediaflow-warm-mascot.css"><link rel="stylesheet" href="./mediaflow-cover-rabbit.css"><link rel="stylesheet" href="./mediaflow-compact-cover.css"><link rel="stylesheet" href="./mediaflow-timer-poses.css"><link rel="stylesheet" href="./mediaflow-weekly-cover.css"><link rel="stylesheet" href="./mediaflow-weekly-cover-studio.css"><link rel="stylesheet" href="./mediaflow-weekly-cover-sports.css"><link rel="stylesheet" href="./mediaflow-weekly-cover-life.css"><link rel="stylesheet" href="./mediaflow-weekly-cover-rose.css"><link rel="stylesheet" href="./mediaflow-weekly-cover-pickle.css"><link rel="stylesheet" href="./mediaflow-timer-two-poses.css"><style id="person-edit-styles">
+#people3 .personNameCell12 span{display:block;overflow-wrap:anywhere}
+#app #people3 .personNameCell12 button{margin:6px 0 0;padding:3px 7px;min-height:28px;font-size:12px;white-space:nowrap;background:var(--panel);color:var(--wine-dark)}
+#people3 .ownerActions12{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+</style></head><body><div class="wall5" id="wall5" aria-hidden="true"></div><section class="wrap" id="loginPanel"><div class="loginCard4"><div class="brand4"><span class="brandMark4" aria-hidden="true"><span class="reelMark9"><i></i></span></span><div><h1>團隊帳號登入</h1><p>MediaFlow · V3.0</p></div></div><form id="loginForm" onsubmit="return false"><p><label for="email">電子郵件</label><input id="email" type="email" placeholder="Email" required autocomplete="username"></p><p><label for="password">密碼</label><input id="password" type="password" placeholder="密碼" required autocomplete="current-password"></p><button class="primary" id="loginBtn" disabled>登入</button></form><p id="loginMessage" role="status">正在初始化登入服務…</p></div></section><main class="wrap hidden" id="app"><header class="top"><div class="brand4"><span class="brandMark4" aria-hidden="true"><span class="reelMark9"><i></i></span></span><div><h1>自媒體工作台</h1><p>MediaFlow · V3.0</p></div></div><div class="actions"><span id="profile" class="muted"></span><button id="logoutBtn">登出</button><button id="refreshBtn">重新整理</button><button id="exportBtn">匯出備份</button><button id="importBtn" class="hidden">匯入備份</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"><button class="primary" id="addBtn">＋ 新增影片</button></div></header><nav class="nav2" id="nav2"><button data-page="home"><span class="nav-icon4" aria-hidden="true">◈</span><span>今日總覽</span></button><button data-page="video"><span class="nav-icon4" aria-hidden="true">▣</span><span>影片管理</span></button><button data-page="work"><span class="nav-icon4" aria-hidden="true">✓</span><span>工作待辦</span></button><button data-page="timeline"><span class="nav-icon4" aria-hidden="true">≋</span><span>甘特圖</span></button><button data-page="calendar"><span class="nav-icon4" aria-hidden="true">▦</span><span>行事曆</span></button><button data-page="people"><span class="nav-icon4" aria-hidden="true">◎</span><span>人員工作量</span></button><button data-page="hours"><span class="nav-icon4" aria-hidden="true">◷</span><span>工時</span></button><button data-page="social"><span class="nav-icon4" aria-hidden="true">▥</span><span>成效確認</span></button></nav><section class="panel" id="home2"><div class="cover4"><div class="coverCopy4"><time id="today2"></time><h2>自媒體工作台</h2><p>The Daily Edit</p></div><div class="coverImage4 collage5"><div class="warmHero7" role="img" aria-label="穿戴墨鏡與酒紅配件的貓咪，搭配匹克球與羽球"></div></div></div><div class="overview4" id="overview4"></div><div class="desk5"><div class="homeDash5"><section class="box5"><div class="todayHeading4"><h2>本週專案進度</h2><button data-go5="timeline">開啟甘特圖</button></div><div class="homeTimeline5" id="homeTimeline5"></div><p class="muted hidden" id="homeTimelineEmpty5">本週目前沒有工作安排</p></section><section class="box5"><div class="todayHeading4"><h2>行事曆 <small id="homeMonth5"></small></h2><button data-go5="calendar">開啟行事曆</button></div><div class="homeMini5" id="homeMini5"></div></section></div><section class="box5"><div class="todayHeading4"><h2>今日工作與待辦</h2><button id="quickRefresh">更新今日工作</button></div><div class="tools quick4"><input id="quickTitle" aria-label="快速新增今日待辦" placeholder="快速新增今日待辦" maxlength="300"><button id="quickAdd" class="primary">新增今日待辦</button></div><p id="quickMessage" role="status"></p><div id="todayRows"></div><div class="pursuits4"><span>快速新增行程</span><button data-topic4="匹克球">匹克球</button><button data-topic4="羽球">羽球</button><button data-topic4="財務">財務</button></div></section></div><section class="daily6" aria-labelledby="dailyTitle6"><div class="flex"><h2 id="dailyTitle6">我的每日待辦與排程</h2><button id="dailyReload6">更新摘要</button></div><div id="dailyBody6" role="status"></div></section><section class="clientBox5 hidden" id="clientBox5"><h2>品牌專案快速入口</h2><div class="clientLinks5" id="clientLinks5"></div></section></section><section class="panel hidden" id="timeline2"><h2>Gantt / 工作甘特圖</h2><div class="tools"><label>日期 <input type="date" id="ganttDate"></label><label>檢視 <select id="ganttScale"><option value="week">週</option><option value="month">月</option></select></label><label>負責人 <select id="ganttPerson"></select></label><button id="ganttBack" aria-label="上一期">‹</button><button id="ganttToday">回到今日</button><button id="ganttNext" aria-label="下一期">›</button></div><p id="ganttRange" class="muted"></p><div class="scroll"><div class="timeline" id="timelineRows"></div></div></section><section class="panel hidden" id="calendar2"><div class="flex"><h2>Calendar / 行事曆</h2></div><div class="tools"><label>月份 <input type="month" id="calMonth"></label><label>分類 <select id="eventFilter"></select></label><button class="primary" id="newEvent">新增行程</button><button id="calWorkNew5">新增工作待辦</button></div><p class="muted">連按日期兩下可新增工作待辦。</p><div class="cal2" id="calGrid"></div><h2 id="calDay"></h2><div id="calEvents"></div></section><section class="panel" id="videoStats"><div id="stats" class="stats"></div><div class="flex" style="margin-top:12px"><span class="muted">上片完成率</span><strong id="rate">0%</strong></div><div style="background:#e9edf6;height:7px;border-radius:10px;margin-top:8px"><div id="bar" style="height:100%;background:#345edb;width:0%;border-radius:10px"></div></div></section><section class="panel" id="videoPanel"><div id="editor" class="hidden"><h2 id="editorTitle">快速新增影片</h2><div class="formgrid"><div><label for="title">影片名稱</label><input id="title"></div><div><label for="client">客戶名稱</label><input id="client" list="clients"><datalist id="clients"></datalist></div><div><label for="owner">負責人</label><input id="owner" list="owners"><datalist id="owners"></datalist></div><div><label for="startDate">開始日期</label><input id="startDate" type="date"></div><div><label for="due">截止日期</label><input id="due" type="date"></div></div><div class="actions" style="margin-top:14px"><button class="primary" id="saveBtn">儲存影片</button><button id="cancelBtn">取消</button><button id="deleteBtn" class="danger hidden">刪除影片</button></div></div><div class="tools"><input id="month" type="month" aria-label="月份"><select id="clientFilter" aria-label="客戶篩選"><option value="all">全部客戶</option></select><input id="search" placeholder="搜尋影片、負責人" aria-label="搜尋"><select id="sort" aria-label="排序"><option value="priority">優先處理</option><option value="date">截止日期</option><option value="recent">最新新增</option></select></div><div class="flex"><h2>影片工作清單</h2><span id="count" class="muted"></span></div><div class="scroll"><table><thead><tr><th style="min-width:170px">影片名稱</th><th style="min-width:110px">客戶</th><th style="min-width:110px">負責人</th><th style="min-width:145px">開始日期</th><th style="min-width:145px">截止日期</th><th style="min-width:145px">工作狀態</th><th style="min-width:120px">快速操作</th></tr></thead><tbody id="rows"></tbody></table></div><div id="message" class="message" role="status" aria-live="polite"></div><p class="foot">資料儲存於 Supabase。重新整理可取得團隊最新資料。V1.4 本機資料不會自動移轉，請保留原始備份。</p></section><section class="panel" id="workPanel"><div class="flex"><h2>人員工作安排 · 待辦事項</h2><button id="workReload">更新待辦</button></div><div class="stats" id="workStats"></div><form id="workForm" class="tools"><input id="workTitle" placeholder="工作名稱" required maxlength="300"><input id="workOwner" placeholder="負責人" list="workPeople" required maxlength="100"><datalist id="workPeople"></datalist><input id="workStart" type="date" aria-label="開始日期"><input id="workDue" type="date" required aria-label="截止日期"><button class="primary" type="submit" id="workSave">新增待辦</button><button type="button" id="workCancel" class="hidden">取消編輯</button></form><div class="tools"><select id="workFilter" aria-label="負責人篩選"><option value="">全部人員</option></select><select id="workStatusFilter" aria-label="狀態篩選"><option value="">全部狀態</option><option>待處理</option><option>進行中</option><option>已完成</option></select></div><div class="scroll"><table style="min-width:600px"><thead><tr><th>工作名稱</th><th>負責人</th><th>開始日期</th><th>截止日期</th><th>狀態</th><th>操作</th></tr></thead><tbody id="workRows"></tbody></table></div><p id="workMessage" role="status" class="message"></p><button id="workExport">匯出待辦備份</button></section>
 <section class="panel hidden" id="people3"><h2>人員工作量</h2>
 <div class="tools"><label>截止月份 <input type="month" id="peopleMonth"></label></div>
-<div class="scroll"><table><thead><tr><th>負責人</th><th>影片</th><th>待辦</th><th>未完成</th><th>已逾期</th><th>完成率</th><th></th></tr></thead><tbody id="peopleRows"></tbody></table></div><section id="personDetail5" class="personJobs5 hidden"><div class="flex"><h3 id="personName5"></h3><button id="personClose5">關閉</button></div><div id="personJobs5"></div></section></section>
+<div class="scroll"><table><thead><tr><th>負責人</th><th>影片</th><th>待辦</th><th>未完成</th><th>已逾期</th><th>完成率</th><th></th></tr></thead><tbody id="peopleRows"></tbody></table></div><p id="peopleStatus12" role="status"></p><section id="personDetail5" class="personJobs5 hidden"><div class="flex"><h3 id="personName5"></h3><button id="personClose5">關閉</button></div><div id="personJobs5"></div></section></section>
 <section class="panel hidden" id="hours3"><h2>工時紀錄</h2>
 <div class="tools"><label>基準日期 <input type="date" id="hoursDate" required></label></div>
 <div class="stats" id="hourTotals"></div>
@@ -106,7 +110,17 @@ body{background:var(--paper);color:var(--ink);padding-bottom:88px}
 <div class="stats" id="socialTotals"></div>
 <div class="scroll"><table><thead><tr><th>品牌</th><th>平台</th><th>貼文</th><th>觸及</th><th>互動</th><th>追蹤者</th><th>備註</th><th></th></tr></thead><tbody id="socialRows"></tbody></table></div></section>
 <p id="status3" role="status" aria-live="polite"></p>
-<dialog id="calWorkDialog5"><form id="calWorkForm5"><h2>新增工作待辦</h2><div class="formgrid"><label>工作名稱 <input name="title" required maxlength="300"></label><label>負責人 <input name="owner" list="workPeople" required maxlength="100"></label><label>開始日期 <input name="start_date" type="date"></label><label>截止日期 <input name="due_date" type="date" required></label></div><div class="tools"><button class="primary">儲存待辦</button><button type="button" data-close3>取消</button></div><p class="formStatus3" role="status"></p></form></dialog><dialog id="eventDialog"><form id="eventForm"><h2 id="eventHeading">行程</h2><div class="formgrid">
+<dialog id="renameOwnerDialog12" aria-labelledby="renameOwnerTitle12"><form id="renameOwnerForm12">
+<h2 id="renameOwnerTitle12">編輯人員</h2><p id="renameOwnerCurrent12"></p>
+<label>新名稱 <input name="new_name" maxlength="100" required></label>
+<p class="muted">儲存後，這個名字在既有影片和待辦中的指派會一併更新。</p>
+<div class="tools"><button class="primary">儲存名稱</button><button type="button" data-close3>取消</button></div><p class="formStatus3" role="status"></p>
+</form></dialog>
+<dialog id="changeOwnerDialog12" aria-labelledby="changeOwnerTitle12"><form id="changeOwnerForm12">
+<h2 id="changeOwnerTitle12">更換負責人</h2><p id="changeOwnerCurrent12"></p>
+<label>新負責人 <input name="owner" list="ownerOptions12" maxlength="100" required></label><datalist id="ownerOptions12"></datalist>
+<div class="tools"><button class="primary">儲存負責人</button><button type="button" data-close3>取消</button></div><p class="formStatus3" role="status"></p>
+</form></dialog><dialog id="calWorkDialog5"><form id="calWorkForm5"><h2>新增工作待辦</h2><div class="formgrid"><label>工作名稱 <input name="title" required maxlength="300"></label><label>負責人 <input name="owner" list="workPeople" required maxlength="100"></label><label>開始日期 <input name="start_date" type="date"></label><label>截止日期 <input name="due_date" type="date" required></label></div><div class="tools"><button class="primary">儲存待辦</button><button type="button" data-close3>取消</button></div><p class="formStatus3" role="status"></p></form></dialog><dialog id="eventDialog"><form id="eventForm"><h2 id="eventHeading">行程</h2><div class="formgrid">
 <label>標題 <input name="title" required maxlength="200"></label><label>分類 <select name="category" required></select></label><label>日期 <input name="event_date" type="date" required></label><label>時間 <input name="event_time" type="time"></label></div>
 <label>備註 <textarea name="notes" maxlength="2000"></textarea></label><div class="tools"><button class="primary">儲存</button><button type="button" data-close3>取消</button><button type="button" class="danger hidden" id="removeEvent">刪除</button></div><p class="formStatus3" role="status"></p></form></dialog>
 <dialog id="socialDialog"><form id="socialForm"><h2 id="socialHeading">社群成效</h2><div class="formgrid">
@@ -236,7 +250,8 @@ function people3(all){
   $('peopleRows').innerHTML=listed.map(name=>{
     const jobs=scope.filter(v=>v.owner===name), done=jobs.filter(v=>v.done).length;
     const open=jobs.length-done, overdue=jobs.filter(v=>!v.done&&v.date<today()).length;
-    return '<tr><th>'+h(name||'未分配')+'</th><td>'+jobs.filter(v=>v.type==='影片').length+'</td><td>'+jobs.filter(v=>v.type==='待辦').length+'</td><td>'+open+'</td><td>'+overdue+'</td><td>'+(jobs.length?Math.round(done/jobs.length*100)+'%':'—')+'</td><td><button data-person5="'+h(name)+'">編輯工作</button> '+(name?'<button data-assign="'+h(name)+'">分配待辦</button>':'')+'</td></tr>';
+    const editName=name&&member?.role==='admin'?'<button type="button" data-rename-owner="'+h(name)+'">編輯人員</button>':'';
+    return '<tr><th class="personNameCell12"><span>'+h(name||'未分配')+'</span>'+editName+'</th><td>'+jobs.filter(v=>v.type==='影片').length+'</td><td>'+jobs.filter(v=>v.type==='待辦').length+'</td><td>'+open+'</td><td>'+overdue+'</td><td>'+(jobs.length?Math.round(done/jobs.length*100)+'%':'—')+'</td><td><button data-person5="'+h(name)+'">編輯工作</button> '+(name?'<button data-assign="'+h(name)+'">分配待辦</button>':'')+'</td></tr>';
   }).join('')||'<tr><td colspan="7">暫無人員工作資料</td></tr>';
   personDetails5();
 }
@@ -344,7 +359,8 @@ function clear3(){
   $('focusRetry').classList.add('hidden');
   $('focusStatus').textContent='';
   personFilter5=null;
-  for(const id of ['eventDialog','socialDialog','calWorkDialog5'])if($(id).open)$(id).close();
+  $('peopleStatus12').textContent='';
+  for(const id of ['eventDialog','socialDialog','calWorkDialog5','renameOwnerDialog12','changeOwnerDialog12'])if($(id).open)$(id).close();
   status3('');impactBrand6='';$('impact6').classList.add('hidden');dailyVersion6++;$('dailyBody6').textContent='';renderHours3();renderSocial3();
 }
 $('eventFilter').innerHTML=opt3(categories3,'全部分類');
@@ -374,6 +390,8 @@ $('socialRows').onclick=e=>{
   if(id)editReport3(social3.find(r=>r.id===id));
 };
 $('peopleRows').onclick=e=>{
+  const rename=e.target.closest('[data-rename-owner]');
+  if(rename){openRenameOwner12(rename.dataset.renameOwner);return;}
   const editor=e.target.closest('[data-person5]');
   if(editor){personFilter5=editor.dataset.person5;personDetails5();$('personName5').scrollIntoView({block:'nearest'});return;}
   const button=e.target.closest('[data-assign]');
@@ -447,8 +465,12 @@ $('focusRetry').onclick=saveFocus3;
 
 
 const track5=v=>v.done?'#74927a':v.status.includes('剪輯')?'#c89450':v.status.includes('確認')?'#82abbc':'#bb736d';
-function links5(list){
-  return list.map(v=>'<div class="entry3"><strong>'+h(v.title)+'</strong> <span class="muted">'+h(v.type)+' · '+h(v.status)+' · '+h(v.owner||'未分配')+'</span> <button class="itemEdit5" data-item5="'+h(v.id)+'" data-type5="'+h(v.type)+'">編輯</button></div>').join('')||'<p class="muted">沒有工作安排</p>';
+function links5(list, changeOwner=false){
+  return list.map(v=>{
+    const attrs=' data-item5="'+h(v.id)+'" data-type5="'+h(v.type)+'"';
+    const assign=changeOwner?'<button type="button" class="primary" data-change-owner'+attrs+'>更換負責人</button>':'';
+    return '<div class="entry3"><strong>'+h(v.title)+'</strong> <span class="muted">'+h(v.type)+' · '+h(v.status)+' · '+h(v.owner||'未分配')+'</span><div class="ownerActions12"><button class="itemEdit5"'+attrs+'>編輯</button>'+assign+'</div></div>';
+  }).join('')||'<p class="muted">沒有工作安排</p>';
 }
 function editItem5(button){
   if(button.dataset.type5==='影片'){show2('video');openForm(Number(button.dataset.item5));return;}
@@ -520,11 +542,13 @@ function personDetails5(){
   if(personFilter5===null)return;
   const scope=$('peopleMonth').value||monthNow;
   $('personName5').textContent=(personFilter5||'未分配')+' · '+scope;
-  $('personJobs5').innerHTML=links5(items2().filter(v=>v.owner===personFilter5&&v.date.startsWith(scope)));
+  $('personJobs5').innerHTML=links5(items2().filter(v=>v.owner===personFilter5&&v.date.startsWith(scope)),true);
 }
 $('personDetail5').onclick=e=>{
   const b=e.target.closest('[data-item5]');
-  if(b)editItem5(b);
+  if(!b)return;
+  if(b.hasAttribute('data-change-owner'))openChangeOwner12(b);
+  else editItem5(b);
 };
 $('personClose5').onclick=()=>{personFilter5=null;personDetails5();};
 const widget5=$('focusToggle').closest('aside'), handle5=$('focusToggle');
@@ -654,6 +678,60 @@ function updateWeeklyCover11(date=today()){
 }
 setInterval(updateWeeklyCover11,15000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateWeeklyCover11();});
+
+let renameOwner12='', changeOwner12=null;
+function openRenameOwner12(owner){
+  if(member?.role!=='admin'||!owner)return;
+  renameOwner12=owner;
+  $('renameOwnerCurrent12').textContent='目前名稱 '+owner;
+  fill3($('renameOwnerForm12'),{new_name:owner});
+  $('renameOwnerDialog12').showModal();
+  $('renameOwnerForm12').elements.new_name.select();
+}
+function openChangeOwner12(button){
+  const item=items2().find(v=>String(v.id)===button.dataset.item5&&v.type===button.dataset.type5);
+  if(!item||!member)return;
+  changeOwner12=item;
+  $('ownerOptions12').innerHTML=opt3(peopleList3(items2()));
+  $('changeOwnerCurrent12').textContent=item.title+' · '+(item.owner||'未分配');
+  fill3($('changeOwnerForm12'),{owner:item.owner});
+  $('changeOwnerDialog12').showModal();
+  $('changeOwnerForm12').elements.owner.select();
+}
+$('renameOwnerForm12').onsubmit=e=>{
+  e.preventDefault();
+  if(member?.role!=='admin')return;
+  const previous=renameOwner12, form=e.currentTarget, name=form.elements.new_name.value.trim();
+  change3(async()=>{
+    if(!name)throw Error('請輸入新名稱');
+    if(name===previous){$('renameOwnerDialog12').close();return;}
+    const {data:result,error}=await db.rpc('mf3_rename_owner',{p_old_name:previous,p_new_name:name});
+    if(error)throw error;
+    workPeople=workPeople.map(p=>p===previous?name:p);
+    if(member?.name===previous&&result?.members){
+      member.name=name;$('profile').textContent=member.name+' · '+member.role;
+    }
+    if(personFilter5===previous)personFilter5=name;
+    $('renameOwnerDialog12').close();
+    $('peopleStatus12').textContent='已將「'+previous+'」改為「'+name+'」，並更新 '+(result?.videos||0)+' 支影片與 '+(result?.tasks||0)+' 項待辦。';
+    await Promise.all([load(),workLoad()]);
+  },form);
+};
+$('changeOwnerForm12').onsubmit=e=>{
+  e.preventDefault();
+  const form=e.currentTarget, item=changeOwner12, owner=form.elements.owner.value.trim();
+  if(!item)return;
+  change3(async()=>{
+    if(!owner)throw Error('請輸入新負責人');
+    if(owner!==item.owner){
+      await write3(item.type==='影片'?'videos':'work_tasks',item.id,{owner});
+      $('peopleStatus12').textContent='已將「'+item.title+'」交給 '+owner+'。';
+    }
+    $('changeOwnerDialog12').close();
+    await (item.type==='影片'?load():workLoad());
+  },form);
+};
+
 setInterval(tick2,250);paint2();show2('home');
 
 const lm=s=>$('loginMessage').textContent=s;
