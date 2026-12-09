@@ -1,6 +1,6 @@
 
 #app .cover4[data-cover-day]{
-  height:auto;min-height:142px;max-height:222px;aspect-ratio:var(--weekly-ratio,6/1);
+  width:100%;height:auto;min-height:142px;max-height:222px;aspect-ratio:var(--weekly-ratio,6/1);
   background:var(--weekly-fill,linear-gradient(109deg,#f2ded3,#fff4e4 50%,#ebc4bb));
 }
 #app .cover4[data-cover-day] .warmHero7{
