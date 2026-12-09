@@ -92,10 +92,10 @@ body{background:var(--paper);color:var(--ink);padding-bottom:88px}
 @media(max-width:760px){#app,#loginPanel{padding:13px 15px}#app{display:grid;grid-template-columns:minmax(0,1fr)}#app>.top{flex-wrap:wrap;gap:12px;margin-bottom:9px;padding-bottom:13px}#app .top .actions{justify-content:flex-start}#app .top .actions button{font-size:12px;min-height:33px;padding:5px 8px}#profile{font-size:11px}#app .nav2{grid-column:1;grid-row:auto;position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;border:0;padding:3px 0 12px}#app .nav2 button{justify-content:center;text-align:center;gap:0;padding:6px 3px;font-size:12px;white-space:nowrap;min-height:34px}#app .nav2 .nav-icon4{display:none}#app>.panel,#app>#status3{grid-column:1}.cover4{min-height:146px;grid-template-columns:1fr minmax(100px,.6fr)}.coverCopy4{padding:17px}.overview4{margin:13px 0 17px}.overview4>div{padding:8px 10px}.overview4 strong{font-size:31px}.overview4 span{font-size:12px}.todayHeading4 h2{font-size:20px}.todayHeading4 button{font-size:12px}.todayRow4{gap:8px}.todayDue4{white-space:normal}.loginCard4{padding:23px;margin:5vh auto}}
 @media(max-width:360px){#app .nav2 button{font-size:11px}.coverCopy4 h2{white-space:nowrap}.coverCopy4{padding:12px}}
 </style>
-<link rel="stylesheet" href="./focus-figurine.css"></head><body><section class="wrap" id="loginPanel"><div class="loginCard4"><div class="brand4"><span class="brandMark4" aria-hidden="true">M</span><div><h1>團隊帳號登入</h1><p>MediaFlow · V3.0</p></div></div><form id="loginForm" onsubmit="return false"><p><label for="email">電子郵件</label><input id="email" type="email" placeholder="Email" required autocomplete="username"></p><p><label for="password">密碼</label><input id="password" type="password" placeholder="密碼" required autocomplete="current-password"></p><button class="primary" id="loginBtn" disabled>登入</button></form><p id="loginMessage" role="status">正在初始化登入服務…</p></div></section><main class="wrap hidden" id="app"><header class="top"><div class="brand4"><span class="brandMark4" aria-hidden="true">M</span><div><h1>自媒體工作台</h1><p>MediaFlow · V3.0</p></div></div><div class="actions"><span id="profile" class="muted"></span><button id="logoutBtn">登出</button><button id="refreshBtn">重新整理</button><button id="exportBtn">匯出備份</button><button id="importBtn" class="hidden">匯入備份</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"><button class="primary" id="addBtn">＋ 新增影片</button></div></header><nav class="nav2" id="nav2"><button data-page="home"><span class="nav-icon4" aria-hidden="true">◈</span><span>今日總覽</span></button><button data-page="video"><span class="nav-icon4" aria-hidden="true">▣</span><span>影片管理</span></button><button data-page="work"><span class="nav-icon4" aria-hidden="true">✓</span><span>工作待辦</span></button><button data-page="timeline"><span class="nav-icon4" aria-hidden="true">≋</span><span>甘特圖</span></button><button data-page="calendar"><span class="nav-icon4" aria-hidden="true">▦</span><span>行事曆</span></button><button data-page="people"><span class="nav-icon4" aria-hidden="true">◎</span><span>人員工作量</span></button><button data-page="hours"><span class="nav-icon4" aria-hidden="true">◷</span><span>工時</span></button><button data-page="social"><span class="nav-icon4" aria-hidden="true">▥</span><span>社群月報</span></button></nav><section class="panel" id="home2"><div class="cover4"><div class="coverCopy4"><time id="today2"></time><h2>今日工作台</h2><p>The Daily Edit</p></div><div class="coverImage4"><img src="https://images.unsplash.com/photo-1635669008090-f0b30a8ea131?auto=format&amp;fit=crop&amp;w=840&amp;q=80" alt="金色背景前的灰白虎斑貓" width="840" height="500" fetchpriority="high"></div></div><div class="overview4" id="overview4"></div><div class="todayHeading4"><h2>今日工作與待辦</h2><button id="quickRefresh">更新今日工作</button></div><div class="tools quick4"><input id="quickTitle" aria-label="快速新增今日待辦" placeholder="快速新增今日待辦" maxlength="300"><button id="quickAdd" class="primary">新增今日待辦</button></div><p id="quickMessage" role="status"></p><div id="todayRows"></div><div class="pursuits4"><span>快速新增行程</span><button data-topic4="匹克球">匹克球</button><button data-topic4="羽球">羽球</button><button data-topic4="財務">財務</button></div></section><section class="panel hidden" id="timeline2"><h2>Gantt / 工作甘特圖</h2><div class="tools"><label>日期 <input type="date" id="ganttDate"></label><label>檢視 <select id="ganttScale"><option value="week">週</option><option value="month">月</option></select></label><label>負責人 <select id="ganttPerson"></select></label><button id="ganttBack" aria-label="上一期">‹</button><button id="ganttToday">回到今日</button><button id="ganttNext" aria-label="下一期">›</button></div><p id="ganttRange" class="muted"></p><div class="scroll"><div class="timeline" id="timelineRows"></div></div></section><section class="panel hidden" id="calendar2"><div class="flex"><h2>Calendar / 行事曆</h2></div><div class="tools"><label>月份 <input type="month" id="calMonth"></label><label>分類 <select id="eventFilter"></select></label><button class="primary" id="newEvent">新增行程</button></div><div class="cal2" id="calGrid"></div><h2 id="calDay"></h2><div id="calEvents"></div></section><section class="panel" id="videoStats"><div id="stats" class="stats"></div><div class="flex" style="margin-top:12px"><span class="muted">上片完成率</span><strong id="rate">0%</strong></div><div style="background:#e9edf6;height:7px;border-radius:10px;margin-top:8px"><div id="bar" style="height:100%;background:#345edb;width:0%;border-radius:10px"></div></div></section><section class="panel" id="videoPanel"><div id="editor" class="hidden"><h2 id="editorTitle">快速新增影片</h2><div class="formgrid"><div><label for="title">影片名稱</label><input id="title"></div><div><label for="client">客戶名稱</label><input id="client" list="clients"><datalist id="clients"></datalist></div><div><label for="owner">負責人</label><input id="owner" list="owners"><datalist id="owners"></datalist></div><div><label for="startDate">開始日期</label><input id="startDate" type="date"></div><div><label for="due">截止日期</label><input id="due" type="date"></div></div><div class="actions" style="margin-top:14px"><button class="primary" id="saveBtn">儲存影片</button><button id="cancelBtn">取消</button><button id="deleteBtn" class="danger hidden">刪除影片</button></div></div><div class="tools"><input id="month" type="month" aria-label="月份"><select id="clientFilter" aria-label="客戶篩選"><option value="all">全部客戶</option></select><input id="search" placeholder="搜尋影片、負責人" aria-label="搜尋"><select id="sort" aria-label="排序"><option value="priority">優先處理</option><option value="date">截止日期</option><option value="recent">最新新增</option></select></div><div class="flex"><h2>影片工作清單</h2><span id="count" class="muted"></span></div><div class="scroll"><table><thead><tr><th style="min-width:170px">影片名稱</th><th style="min-width:110px">客戶</th><th style="min-width:110px">負責人</th><th style="min-width:145px">開始日期</th><th style="min-width:145px">截止日期</th><th style="min-width:145px">工作狀態</th><th style="min-width:120px">快速操作</th></tr></thead><tbody id="rows"></tbody></table></div><div id="message" class="message" role="status" aria-live="polite"></div><p class="foot">資料儲存於 Supabase。重新整理可取得團隊最新資料。V1.4 本機資料不會自動移轉，請保留原始備份。</p></section><section class="panel" id="workPanel"><div class="flex"><h2>人員工作安排 · 待辦事項</h2><button id="workReload">更新待辦</button></div><div class="stats" id="workStats"></div><form id="workForm" class="tools"><input id="workTitle" placeholder="工作名稱" required maxlength="300"><input id="workOwner" placeholder="負責人" list="workPeople" required maxlength="100"><datalist id="workPeople"></datalist><input id="workStart" type="date" aria-label="開始日期"><input id="workDue" type="date" required aria-label="截止日期"><button class="primary" type="submit" id="workSave">新增待辦</button><button type="button" id="workCancel" class="hidden">取消編輯</button></form><div class="tools"><select id="workFilter" aria-label="負責人篩選"><option value="">全部人員</option></select><select id="workStatusFilter" aria-label="狀態篩選"><option value="">全部狀態</option><option>待處理</option><option>進行中</option><option>已完成</option></select></div><div class="scroll"><table style="min-width:600px"><thead><tr><th>工作名稱</th><th>負責人</th><th>開始日期</th><th>截止日期</th><th>狀態</th><th>操作</th></tr></thead><tbody id="workRows"></tbody></table></div><p id="workMessage" role="status" class="message"></p><button id="workExport">匯出待辦備份</button></section>
+<link rel="stylesheet" href="./focus-figurine.css"><link rel="stylesheet" href="./mediaflow-editorial.css"></head><body><div class="wall5" id="wall5" aria-hidden="true"></div><section class="wrap" id="loginPanel"><div class="loginCard4"><div class="brand4"><span class="brandMark4" aria-hidden="true">M</span><div><h1>團隊帳號登入</h1><p>MediaFlow · V3.0</p></div></div><form id="loginForm" onsubmit="return false"><p><label for="email">電子郵件</label><input id="email" type="email" placeholder="Email" required autocomplete="username"></p><p><label for="password">密碼</label><input id="password" type="password" placeholder="密碼" required autocomplete="current-password"></p><button class="primary" id="loginBtn" disabled>登入</button></form><p id="loginMessage" role="status">正在初始化登入服務…</p></div></section><main class="wrap hidden" id="app"><header class="top"><div class="brand4"><span class="brandMark4" aria-hidden="true">M</span><div><h1>自媒體工作台</h1><p>MediaFlow · V3.0</p></div></div><div class="actions"><span id="profile" class="muted"></span><button id="logoutBtn">登出</button><button id="refreshBtn">重新整理</button><button id="exportBtn">匯出備份</button><button id="importBtn" class="hidden">匯入備份</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"><button class="primary" id="addBtn">＋ 新增影片</button></div></header><nav class="nav2" id="nav2"><button data-page="home"><span class="nav-icon4" aria-hidden="true">◈</span><span>今日總覽</span></button><button data-page="video"><span class="nav-icon4" aria-hidden="true">▣</span><span>影片管理</span></button><button data-page="work"><span class="nav-icon4" aria-hidden="true">✓</span><span>工作待辦</span></button><button data-page="timeline"><span class="nav-icon4" aria-hidden="true">≋</span><span>甘特圖</span></button><button data-page="calendar"><span class="nav-icon4" aria-hidden="true">▦</span><span>行事曆</span></button><button data-page="people"><span class="nav-icon4" aria-hidden="true">◎</span><span>人員工作量</span></button><button data-page="hours"><span class="nav-icon4" aria-hidden="true">◷</span><span>工時</span></button><button data-page="social"><span class="nav-icon4" aria-hidden="true">▥</span><span>社群月報</span></button></nav><section class="panel" id="home2"><div class="cover4"><div class="coverCopy4"><time id="today2"></time><h2>自媒體工作台</h2><p>The Daily Edit</p></div><div class="coverImage4 collage5"><img src="https://images.unsplash.com/photo-1635669008090-f0b30a8ea131?auto=format&amp;fit=crop&amp;w=720&amp;q=80" alt="" width="720" height="480"><img src="https://images.unsplash.com/photo-1589891296553-14c8951906af?auto=format&amp;fit=crop&amp;w=320&amp;q=78" alt="" width="320" height="380"><img src="https://images.unsplash.com/photo-1572834258124-6c84c8a0ed43?auto=format&amp;fit=crop&amp;w=320&amp;q=78" alt="" width="320" height="380"><span class="props5" aria-hidden="true">🏸 💰</span></div></div><div class="overview4" id="overview4"></div><div class="desk5"><div class="homeDash5"><section class="box5"><div class="todayHeading4"><h2>本週專案進度</h2><button data-go5="timeline">開啟甘特圖</button></div><div class="homeTimeline5" id="homeTimeline5"></div><p class="muted hidden" id="homeTimelineEmpty5">本週目前沒有工作安排</p></section><section class="box5"><div class="todayHeading4"><h2>行事曆 <small id="homeMonth5"></small></h2><button data-go5="calendar">開啟行事曆</button></div><div class="homeMini5" id="homeMini5"></div></section></div><section class="box5"><div class="todayHeading4"><h2>今日工作與待辦</h2><button id="quickRefresh">更新今日工作</button></div><div class="tools quick4"><input id="quickTitle" aria-label="快速新增今日待辦" placeholder="快速新增今日待辦" maxlength="300"><button id="quickAdd" class="primary">新增今日待辦</button></div><p id="quickMessage" role="status"></p><div id="todayRows"></div><div class="pursuits4"><span>快速新增行程</span><button data-topic4="匹克球">匹克球</button><button data-topic4="羽球">羽球</button><button data-topic4="財務">財務</button></div></section></div><section class="clientBox5 hidden" id="clientBox5"><h2>品牌專案快速入口</h2><div class="clientLinks5" id="clientLinks5"></div></section></section><section class="panel hidden" id="timeline2"><h2>Gantt / 工作甘特圖</h2><div class="tools"><label>日期 <input type="date" id="ganttDate"></label><label>檢視 <select id="ganttScale"><option value="week">週</option><option value="month">月</option></select></label><label>負責人 <select id="ganttPerson"></select></label><button id="ganttBack" aria-label="上一期">‹</button><button id="ganttToday">回到今日</button><button id="ganttNext" aria-label="下一期">›</button></div><p id="ganttRange" class="muted"></p><div class="scroll"><div class="timeline" id="timelineRows"></div></div></section><section class="panel hidden" id="calendar2"><div class="flex"><h2>Calendar / 行事曆</h2></div><div class="tools"><label>月份 <input type="month" id="calMonth"></label><label>分類 <select id="eventFilter"></select></label><button class="primary" id="newEvent">新增行程</button><button id="calWorkNew5">新增工作待辦</button></div><p class="muted">連按日期兩下可新增工作待辦。</p><div class="cal2" id="calGrid"></div><h2 id="calDay"></h2><div id="calEvents"></div></section><section class="panel" id="videoStats"><div id="stats" class="stats"></div><div class="flex" style="margin-top:12px"><span class="muted">上片完成率</span><strong id="rate">0%</strong></div><div style="background:#e9edf6;height:7px;border-radius:10px;margin-top:8px"><div id="bar" style="height:100%;background:#345edb;width:0%;border-radius:10px"></div></div></section><section class="panel" id="videoPanel"><div id="editor" class="hidden"><h2 id="editorTitle">快速新增影片</h2><div class="formgrid"><div><label for="title">影片名稱</label><input id="title"></div><div><label for="client">客戶名稱</label><input id="client" list="clients"><datalist id="clients"></datalist></div><div><label for="owner">負責人</label><input id="owner" list="owners"><datalist id="owners"></datalist></div><div><label for="startDate">開始日期</label><input id="startDate" type="date"></div><div><label for="due">截止日期</label><input id="due" type="date"></div></div><div class="actions" style="margin-top:14px"><button class="primary" id="saveBtn">儲存影片</button><button id="cancelBtn">取消</button><button id="deleteBtn" class="danger hidden">刪除影片</button></div></div><div class="tools"><input id="month" type="month" aria-label="月份"><select id="clientFilter" aria-label="客戶篩選"><option value="all">全部客戶</option></select><input id="search" placeholder="搜尋影片、負責人" aria-label="搜尋"><select id="sort" aria-label="排序"><option value="priority">優先處理</option><option value="date">截止日期</option><option value="recent">最新新增</option></select></div><div class="flex"><h2>影片工作清單</h2><span id="count" class="muted"></span></div><div class="scroll"><table><thead><tr><th style="min-width:170px">影片名稱</th><th style="min-width:110px">客戶</th><th style="min-width:110px">負責人</th><th style="min-width:145px">開始日期</th><th style="min-width:145px">截止日期</th><th style="min-width:145px">工作狀態</th><th style="min-width:120px">快速操作</th></tr></thead><tbody id="rows"></tbody></table></div><div id="message" class="message" role="status" aria-live="polite"></div><p class="foot">資料儲存於 Supabase。重新整理可取得團隊最新資料。V1.4 本機資料不會自動移轉，請保留原始備份。</p></section><section class="panel" id="workPanel"><div class="flex"><h2>人員工作安排 · 待辦事項</h2><button id="workReload">更新待辦</button></div><div class="stats" id="workStats"></div><form id="workForm" class="tools"><input id="workTitle" placeholder="工作名稱" required maxlength="300"><input id="workOwner" placeholder="負責人" list="workPeople" required maxlength="100"><datalist id="workPeople"></datalist><input id="workStart" type="date" aria-label="開始日期"><input id="workDue" type="date" required aria-label="截止日期"><button class="primary" type="submit" id="workSave">新增待辦</button><button type="button" id="workCancel" class="hidden">取消編輯</button></form><div class="tools"><select id="workFilter" aria-label="負責人篩選"><option value="">全部人員</option></select><select id="workStatusFilter" aria-label="狀態篩選"><option value="">全部狀態</option><option>待處理</option><option>進行中</option><option>已完成</option></select></div><div class="scroll"><table style="min-width:600px"><thead><tr><th>工作名稱</th><th>負責人</th><th>開始日期</th><th>截止日期</th><th>狀態</th><th>操作</th></tr></thead><tbody id="workRows"></tbody></table></div><p id="workMessage" role="status" class="message"></p><button id="workExport">匯出待辦備份</button></section>
 <section class="panel hidden" id="people3"><h2>人員工作量</h2>
 <div class="tools"><label>截止月份 <input type="month" id="peopleMonth"></label></div>
-<div class="scroll"><table><thead><tr><th>負責人</th><th>影片</th><th>待辦</th><th>未完成</th><th>已逾期</th><th>完成率</th><th></th></tr></thead><tbody id="peopleRows"></tbody></table></div></section>
+<div class="scroll"><table><thead><tr><th>負責人</th><th>影片</th><th>待辦</th><th>未完成</th><th>已逾期</th><th>完成率</th><th></th></tr></thead><tbody id="peopleRows"></tbody></table></div><section id="personDetail5" class="personJobs5 hidden"><div class="flex"><h3 id="personName5"></h3><button id="personClose5">關閉</button></div><div id="personJobs5"></div></section></section>
 <section class="panel hidden" id="hours3"><h2>工時紀錄</h2>
 <div class="tools"><label>基準日期 <input type="date" id="hoursDate" required></label></div>
 <div class="stats" id="hourTotals"></div>
@@ -106,7 +106,7 @@ body{background:var(--paper);color:var(--ink);padding-bottom:88px}
 <div class="stats" id="socialTotals"></div>
 <div class="scroll"><table><thead><tr><th>品牌</th><th>平台</th><th>貼文</th><th>觸及</th><th>互動</th><th>追蹤者</th><th>備註</th><th></th></tr></thead><tbody id="socialRows"></tbody></table></div></section>
 <p id="status3" role="status" aria-live="polite"></p>
-<dialog id="eventDialog"><form id="eventForm"><h2 id="eventHeading">行程</h2><div class="formgrid">
+<dialog id="calWorkDialog5"><form id="calWorkForm5"><h2>新增工作待辦</h2><div class="formgrid"><label>工作名稱 <input name="title" required maxlength="300"></label><label>負責人 <input name="owner" list="workPeople" required maxlength="100"></label><label>開始日期 <input name="start_date" type="date"></label><label>截止日期 <input name="due_date" type="date" required></label></div><div class="tools"><button class="primary">儲存待辦</button><button type="button" data-close3>取消</button></div><p class="formStatus3" role="status"></p></form></dialog><dialog id="eventDialog"><form id="eventForm"><h2 id="eventHeading">行程</h2><div class="formgrid">
 <label>標題 <input name="title" required maxlength="200"></label><label>分類 <select name="category" required></select></label><label>日期 <input name="event_date" type="date" required></label><label>時間 <input name="event_time" type="time"></label></div>
 <label>備註 <textarea name="notes" maxlength="2000"></textarea></label><div class="tools"><button class="primary">儲存</button><button type="button" data-close3>取消</button><button type="button" class="danger hidden" id="removeEvent">刪除</button></div><p class="formStatus3" role="status"></p></form></dialog>
 <dialog id="socialDialog"><form id="socialForm"><h2 id="socialHeading">社群成效</h2><div class="formgrid">
@@ -114,7 +114,7 @@ body{background:var(--paper);color:var(--ink);padding-bottom:88px}
 <label>貼文 <input name="posts" type="number" min="0" max="2147483647" required></label><label>觸及 <input name="reach" type="number" min="0" max="2147483647" required></label>
 <label>互動 <input name="engagement" type="number" min="0" max="2147483647" required></label><label>月末追蹤者 <input name="followers" type="number" min="0" max="2147483647" required></label></div>
 <label>備註 <textarea name="notes" maxlength="2000"></textarea></label><div class="tools"><button class="primary">儲存</button><button type="button" data-close3>取消</button><button type="button" class="danger hidden" id="removeSocial">刪除</button></div><p class="formStatus3" role="status"></p></form></dialog>
-<aside class="focus2 compact"><button id="focusToggle" aria-expanded="false" aria-controls="focusBody" title="展開或縮小番茄鐘"><span class="toyMini4" aria-hidden="true"><span class="toyHead4"><span class="toyEar4"></span><span class="toyEar4"></span><span class="toyEyes4"></span><span class="toyMuzzle4"></span></span></span><span class="toyLabel4">貓咪番茄鐘</span> <span id="focusMini">25:00</span> <span id="focusChevron">＋</span></button><div id="focusBody" class="hidden"><div class="toyStage4" role="img" aria-label="坐在酒紅色底座上的奶油橘貓公仔"><span class="toyCat4" aria-hidden="true"><span class="toyBase4"></span><span class="toyTail4"></span><span class="toyBody4"></span><span class="toyHead4"><span class="toyEar4"></span><span class="toyEar4"></span><span class="toyEyes4"></span><span class="toyMuzzle4"></span></span><span class="toyPaws4"></span></span></div><strong id="focusClock">25:00</strong><div><button id="focusStart">開始</button> <button id="focusReset">重設</button> <select id="focusLength"><option value="25">25 分</option><option value="50">50 分</option><option value="5">休息 5 分</option></select></div><small id="focusTotal"></small><small id="focusStatus" role="status"></small><button id="focusRetry" class="hidden">重試同步</button></div></aside></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<aside class="focus2 compact floatToy5"><button id="focusToggle" aria-expanded="false" aria-controls="focusBody" aria-label="展開或縮小番茄鐘，可拖動位置" title="拖動公仔以移動番茄鐘"><div class="toyStage4" role="img" aria-label="坐在酒紅色底座上的奶油橘貓公仔"><span class="toyCat4" aria-hidden="true"><span class="toyBase4"></span><span class="toyTail4"></span><span class="toyBody4"></span><span class="toyHead4"><span class="toyEar4"></span><span class="toyEar4"></span><span class="toyEyes4"></span><span class="toyMuzzle4"></span></span><span class="toyPaws4"></span></span></div><span class="toyCue5"><span id="focusMini">25:00</span><span id="focusChevron">＋</span></span></button><div id="focusBody" class="hidden"><strong id="focusClock">25:00</strong><div><button id="focusStart">開始</button> <button id="focusReset">重設</button> <select id="focusLength"><option value="25">25 分</option><option value="50">50 分</option><option value="5">休息 5 分</option></select></div><small id="focusTotal"></small><small id="focusStatus" role="status"></small><button id="focusRetry" class="hidden">重試同步</button></div></aside></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 (()=>{'use strict';const KEY='mediaflow-lite-v14-data',STAGES=['腳本／拍攝','剪輯中','待客戶確認','待上片','已上片'];const $=id=>document.getElementById(id);const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};const monthNow=today().slice(0,7);let data=[],editId=null,lastClient='',lastOwner='',clientFilter='all';let member=null,busy=false;const db=window.supabase?.createClient('https://iilfpgbumppsswsdgjxw.supabase.co','sb_publishable_zJoOnK8ODXMX6RtLuPMovg_fM6LxaW3');function message(s){$('message').textContent=s}function unpack(v){return {id:v.id,title:v.title??'',client:v.client??'',owner:v.owner??'',start:v.start_date??'',date:v.due_date??'',status:v.status??STAGES[0]}}async function load(){const {data:rows,error}=await db.from('videos').select('id,title,client,owner,start_date,due_date,status').order('id',{ascending:false});if(error)throw error;data=rows.map(unpack);render();refresh2()}async function enter(user){const {data:m,error}=await db.from('team_members').select('name,role,active').eq('user_id',user.id).maybeSingle();if(error)throw error;if(!m?.active)throw Error('此帳號未啟用團隊權限');member=m;await load();$('profile').textContent=m.name+' · '+m.role;$('loginPanel').classList.add('hidden');$('app').classList.remove('hidden')}function reset(){member=null;data=[];work=[];clear3();run2=false;total2=0;reset2();refresh2();workPeople=[];workReset();workRender();closeForm();render();$('app').classList.add('hidden');$('loginPanel').classList.remove('hidden')}async function task(fn){if(busy||!member)return;busy=true;try{await fn()}catch(e){message('操作失敗：'+e.message);try{await load()}catch{} }finally{busy=false}}const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));$('month').value=monthNow;function current(){const q=$('search').value.toLowerCase().trim(),m=$('month').value;return data.filter(v=>v.date.slice(0,7)===m&&(clientFilter==='all'||v.client===clientFilter)&&(v.title+' '+v.client+' '+v.owner).toLowerCase().includes(q)).sort((a,b)=>{const mode=$('sort').value;if(mode==='recent')return b.id-a.id;if(mode==='date')return a.date.localeCompare(b.date);const p=v=>v.status==='已上片'?2:v.date<today()?0:1;return p(a)-p(b)||a.date.localeCompare(b.date)})}function render(){const clients=[...new Set(data.map(v=>v.client))].sort();$('clientFilter').innerHTML='<option value="all">全部客戶</option>'+clients.map(c=>'<option value="'+h(c)+'">'+h(c)+'</option>').join('');if(clientFilter!=='all'&&!clients.includes(clientFilter))clientFilter='all';$('clientFilter').value=clientFilter;const list=current(),done=list.filter(v=>v.status==='已上片').length,pending=list.length-done;const stat=[['影片總數',list.length],['已上片',done],['待處理',pending]];$('stats').innerHTML=stat.map(([k,v])=>'<div class="stat"><span class="muted">'+k+'</span><strong>'+v+'</strong></div>').join('');const rate=list.length?Math.round(done/list.length*100):0;$('rate').textContent=rate+'%';$('bar').style.width=rate+'%';$('count').textContent=list.length+' 支影片';$('rows').innerHTML=list.map(v=>{const overdue=v.status!=='已上片'&&v.date<today();return '<tr><td><input aria-label="影片名稱" data-id="'+v.id+'" data-field="title" value="'+h(v.title)+'">'+(overdue?'<div class="overdue">逾期未完成</div>':'')+'</td><td><input aria-label="客戶" data-id="'+v.id+'" data-field="client" value="'+h(v.client)+'"></td><td><input aria-label="負責人" data-id="'+v.id+'" data-field="owner" value="'+h(v.owner)+'"></td><td><input type="date" aria-label="開始日期" data-id="'+v.id+'" data-field="start" value="'+h(v.start)+'"></td><td><input type="date" aria-label="截止日期" data-id="'+v.id+'" data-field="date" value="'+h(v.date)+'"></td><td><select aria-label="工作狀態" data-id="'+v.id+'" data-field="status">'+STAGES.map(s=>'<option '+(v.status===s?'selected ':'')+'value="'+h(s)+'">'+h(s)+'</option>').join('')+'</select></td><td>'+(v.status==='已上片'?'<span class="done">✓ 已完成</span>':'<button class="smallbtn" data-next="'+v.id+'">下一階段 ›</button>')+' <button class="smallbtn" data-edit="'+v.id+'">編輯</button></td></tr>'}).join('')||'<tr><td colspan="7" style="text-align:center;padding:24px;color:#6a7487">目前沒有符合條件的影片，請新增或調整篩選條件。</td></tr>'; $('clients').innerHTML=clients.map(c=>'<option value="'+h(c)+'"></option>').join('');$('owners').innerHTML=[...new Set(data.map(v=>v.owner))].map(o=>'<option value="'+h(o)+'"></option>').join('')}
 function openForm(id=null){editId=id;const v=data.find(x=>x.id===id);$('editor').classList.remove('hidden');$('editorTitle').textContent=v?'編輯影片':'快速新增影片';$('title').value=v?.title||'';$('client').value=v?.client||lastClient;$('owner').value=v?.owner||lastOwner;$('startDate').value=v?v.start:today();$('due').value=v?.date||today();$('deleteBtn').classList.toggle('hidden',!v||member?.role!=='admin');$('title').focus()}function closeForm(){editId=null;$('editor').classList.add('hidden')}function commit(){task(async()=>{const title=$('title').value.trim(),client=$('client').value.trim(),owner=$('owner').value.trim(),date=$('due').value;if(!title||!client||!owner||!date){message('請填寫全部欄位');return}const start=$('startDate').value;if(start&&start>date)throw Error('開始日期不得晚於截止日期');const fields={title,client,owner,start_date:start||null,due_date:date};const q=editId===null?db.from('videos').insert({...fields,status:STAGES[0]}):db.from('videos').update(fields).eq('id',editId);const {error}=await q.select('id').single();if(error)throw error;lastClient=client;lastOwner=owner;$('month').value=date.slice(0,7);clientFilter='all';$('search').value='';closeForm();await load();message('✓ 已儲存至雲端')})}function mutate(id,field,value){task(async()=>{if(!value.trim()&&field!=='start'){render();message('欄位不可留空');return}const video=data.find(v=>v.id===id);if(video&&((field==='start'&&value&&video.date&&value>video.date)||(field==='date'&&video.start&&video.start>value)))throw Error('開始日期不得晚於截止日期');const {error}=await db.from('videos').update({[field==='date'?'due_date':field==='start'?'start_date':field]:value.trim()||null}).eq('id',id).select('id').single();if(error)throw error;if(field==='date')$('month').value=value.slice(0,7);await load();message('✓ 已儲存至雲端')})}$('addBtn').onclick=()=>{if(!busy)openForm()};$('cancelBtn').onclick=closeForm;$('saveBtn').onclick=commit;$('deleteBtn').onclick=()=>{if(member?.role!=='admin'||editId===null||!confirm('確定刪除此影片？'))return;task(async()=>{const {error}=await db.from('videos').delete().eq('id',editId).select('id').single();if(error)throw error;closeForm();await load();message('影片已刪除')})};$('rows').addEventListener('click',e=>{const n=e.target.closest('[data-next]'),b=e.target.closest('[data-edit]');if(n){const v=data.find(x=>x.id===Number(n.dataset.next));if(v){const i=STAGES.indexOf(v.status);if(i<STAGES.length-1)mutate(v.id,'status',STAGES[i+1])}}else if(b)openForm(Number(b.dataset.edit))});$('rows').addEventListener('change',e=>{const t=e.target;if(t.dataset.field)mutate(Number(t.dataset.id),t.dataset.field,t.value)});
 $('month').onchange=render;$('clientFilter').onchange=e=>{clientFilter=e.target.value;render()};$('sort').onchange=render;$('search').oninput=render;
@@ -132,13 +132,13 @@ function workReset(){workEdit=null;$('workForm').reset();$('workStart').value=to
 $('workForm').onsubmit=e=>{e.preventDefault();workAction(async()=>{const fields={title:$('workTitle').value.trim(),owner:$('workOwner').value.trim(),start_date:$('workStart').value||null,due_date:$('workDue').value};if(!fields.title||!fields.owner||!fields.due_date)throw Error('請填寫全部欄位');if(fields.start_date&&fields.start_date>fields.due_date)throw Error('開始日期不得晚於截止日期');const q=workEdit?db.from('work_tasks').update(fields).eq('id',workEdit):db.from('work_tasks').insert(fields);const {error}=await q.select('id').single();if(error)throw error;workReset();await workLoad()})};
 $('workCancel').onclick=workReset;$('workReload').onclick=()=>workAction(workLoad);$('workFilter').onchange=workRender;$('workStatusFilter').onchange=workRender;
 $('workRows').onchange=e=>{const id=e.target.dataset.wstatus;if(id)workAction(async()=>{const {error}=await db.from('work_tasks').update({status:e.target.value}).eq('id',id).select('id').single();if(error)throw error;await workLoad()})};
-$('workRows').onclick=e=>{if(workBusy)return;const edit=e.target.closest('[data-wedit]'),del=e.target.closest('[data-wdelete]');if(edit){const v=work.find(x=>x.id===edit.dataset.wedit);if(!v)return;workEdit=v.id;$('workTitle').value=v.title;$('workOwner').value=v.owner;$('workStart').value=v.start_date||'';$('workDue').value=v.due_date;$('workSave').textContent='儲存修改';$('workCancel').classList.remove('hidden');$('workTitle').focus()}else if(del&&member?.role==='admin'&&confirm('確定刪除此待辦？'))workAction(async()=>{const {error}=await db.from('work_tasks').delete().eq('id',del.dataset.wdelete).select('id').single();if(error)throw error;workReset();await workLoad()})};
+$('workRows').onclick=e=>{if(workBusy)return;const edit=e.target.closest('[data-wedit]'),del=e.target.closest('[data-wdelete]');if(edit)editWork5(edit.dataset.wedit);else if(del&&member?.role==='admin'&&confirm('確定刪除此待辦？'))workAction(async()=>{const {error}=await db.from('work_tasks').delete().eq('id',del.dataset.wdelete).select('id').single();if(error)throw error;workReset();await workLoad()})};
 $('workExport').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({app:'MediaFlow Lite',version:'1.6',tasks:work},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='mediaflow-tasks-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 workReset();workRender();
 
 
 let page2='home',selected2=today();
-function items2(){return [...data.map(v=>({title:v.title,owner:v.owner,start:v.start,date:v.date,status:v.status,done:v.status==='已上片',type:'影片'})),...work.map(v=>({id:v.id,title:v.title,owner:v.owner??'',start:v.start_date,date:v.due_date,status:v.status,done:v.status==='已完成',type:'待辦'}))].filter(v=>v.date)}
+function items2(){return [...data.map(v=>({id:v.id,title:v.title,owner:v.owner,start:v.start,date:v.date,status:v.status,done:v.status==='已上片',type:'影片'})),...work.map(v=>({id:v.id,title:v.title,owner:v.owner??'',start:v.start_date,date:v.due_date,status:v.status,done:v.status==='已完成',type:'待辦'}))].filter(v=>v.date)}
 function rows2(list){return list.map(v=>'<div style="padding:12px 0;border-bottom:1px solid #d9d3c7"><b>'+h(v.title)+'</b> <span class="muted">'+h(v.owner)+' / '+h(v.date)+' / '+h(v.status)+'</span></div>').join('')||'<p class="muted">沒有工作安排</p>'}
 function refresh2(){
   const all=items2(), date=today();
@@ -148,10 +148,10 @@ function refresh2(){
   day.textContent=new Intl.DateTimeFormat('zh-TW',{month:'long',day:'numeric',weekday:'long',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));
   $('overview4').innerHTML=[['進行中與待辦',due.filter(v=>v.date>=date).length],['今日截止',due.filter(v=>v.date===date).length],['逾期待完成',due.filter(v=>v.date<date).length]].map(([label,n])=>'<div><span>'+label+'</span><strong>'+n+'</strong></div>').join('');
   $('todayRows').innerHTML=due.sort((a,b)=>a.date.localeCompare(b.date)).map(v=>'<div class="todayRow4">'+(v.type==='待辦'?'<button data-quickdone="'+h(v.id)+'" aria-label="完成待辦">✓</button>':'<span class="todayType4">影片</span>')+'<div><b>'+h(v.title)+'</b><small>'+h(v.owner)+' · '+h(v.status)+'</small></div><span class="todayDue4">'+(v.date<date?'逾期 · ':'')+h(v.date.slice(5))+'</span></div>').join('')||'<p class="muted">今日沒有未完成工作</p>';
-  gantt3(all);calendar3(all);people3(all);
+  gantt3(all);calendar3(all);people3(all);home5(all);
 }
 function show2(p){page2=p;for(const [id,tab] of [['home2','home'],['videoStats','video'],['videoPanel','video'],['workPanel','work'],['timeline2','timeline'],['calendar2','calendar'],['people3','people'],['hours3','hours'],['social3','social']])$(id).classList.toggle('hidden',p!==tab);$('nav2').querySelectorAll('button').forEach(b=>{const active=b.dataset.page===p;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});refresh2()}
-$('calMonth').value=monthNow;$('calMonth').onchange=()=>{selected2=($('calMonth').value||monthNow)+'-01';refresh2();void refreshCloud3()};$('calGrid').onclick=e=>{const b=e.target.closest('[data-day]');if(b){selected2=b.dataset.day;refresh2()}};$('nav2').onclick=e=>{const button=e.target.closest('[data-page]');if(button)show2(button.dataset.page)};
+$('calMonth').value=monthNow;$('calMonth').onchange=()=>{selected2=($('calMonth').value||monthNow)+'-01';refresh2();void refreshCloud3()};$('calGrid').onclick=e=>{const b=e.target.closest('[data-day]');if(b){selected2=b.dataset.day;calendar3(items2(),true)}};$('nav2').onclick=e=>{const button=e.target.closest('[data-page]');if(button)show2(button.dataset.page)};
 $('quickAdd').onclick=async()=>{if(!member||workBusy)return;const title=$('quickTitle').value.trim();if(!title)return;await workAction(async()=>{const {error}=await db.from('work_tasks').insert({title,owner:member.name,start_date:today(),due_date:today()});if(error){$('quickMessage').textContent=error.message;throw error}$('quickTitle').value='';await workLoad();$('quickMessage').textContent='已新增今日待辦'})};$('quickRefresh').onclick=async()=>{await task(load);await workAction(workLoad)};$('todayRows').onclick=e=>{const b=e.target.closest('[data-quickdone]');if(b)workAction(async()=>{const {error}=await db.from('work_tasks').update({status:'已完成'}).eq('id',b.dataset.quickdone).select('id').single();if(error){$('quickMessage').textContent=error.message;throw error}await workLoad();$('quickMessage').textContent='已完成待辦'})};
 const oldAdd=$('addBtn').onclick;$('addBtn').onclick=()=>{show2('video');oldAdd()};
 let remain2=1500,end2=0,run2=false,last2=1500,total2=0;
@@ -200,22 +200,27 @@ function gantt3(all){
     const left=Math.max(0,(stamp3(from)-stamp3(start))/dayMs3)+2;
     const right=Math.min(count-1,(stamp3(v.date)-stamp3(start))/dayMs3)+3;
     const range=from+' ～ '+v.date+'／'+v.status;
-    return '<div class="task3" style="grid-column:1" title="'+h(range)+'">'+h(v.title)+'<br><small>'+h(v.owner)+' · '+h(from.slice(5))+'～'+h(v.date.slice(5))+'</small></div><div role="img" aria-label="'+h(range)+'" title="'+h(range)+'" class="bar3 hit '+(v.done?'done3':'')+'" style="grid-column:'+left+'/'+right+'"></div>';
+    return '<div class="task3" style="grid-column:1" title="'+h(v.title+'／'+v.owner+'／'+range)+'"><strong>'+h(v.title)+'</strong><small>'+h(v.owner||'未分配')+' · '+h(from.slice(5))+'～'+h(v.date.slice(5))+'</small></div><div role="img" aria-label="'+h(range)+'" title="'+h(range)+'" class="bar3 hit '+(v.done?'done3':'')+'" style="--track5:'+track5(v)+';grid-column:'+left+'/'+right+'"></div>';
   }).join('')+(list.length?'':'<div style="grid-column:1/-1">這段期間沒有工作安排</div>');
 }
-function calendar3(all){
+function calendar3(all, keepGrid=false){
   const m=$('calMonth').value||monthNow, [first,last]=monthBounds3(m+'-01');
   const count=Number(last.slice(-2)), offset=new Date(stamp3(first)).getUTCDay();
   const category=$('eventFilter').value, filtered=events3.filter(r=>!category||r.category===category);
   const counts=new Map();
   for(const date of [...all.map(v=>v.date),...filtered.map(v=>v.event_date)])counts.set(date,(counts.get(date)||0)+1);
-  $('calGrid').innerHTML=['日','一','二','三','四','五','六'].map(x=>'<div style="text-align:center;background:#f6f2e9">'+x+'</div>').join('')+'<div></div>'.repeat(offset)+Array.from({length:count},(_,i)=>{
+  const grid=$('calGrid');
+  if(!keepGrid)grid.innerHTML=['日','一','二','三','四','五','六'].map(x=>'<div class="calHead5">'+x+'</div>').join('')+'<div class="calBlank5"></div>'.repeat(offset)+Array.from({length:count},(_,i)=>{
     const d=shift3(first,i), n=counts.get(d);
     return '<button data-day="'+d+'" aria-pressed="'+(d===selected2)+'" class="'+(d===selected2?'selected ':'')+(d===today()?'today3':'')+'">'+(i+1)+(n?'<small>'+n+' 項</small>':'')+'</button>';
-  }).join('');
+  }).join('')+'<div class="calBlank5"></div>'.repeat((7-(offset+count)%7)%7);
+  for(const cell of grid.querySelectorAll('[data-day]')){
+    const selected=cell.dataset.day===selected2;
+    cell.classList.toggle('selected',selected);cell.setAttribute('aria-pressed',String(selected));
+  }
   $('calDay').textContent=selected2;
   const entries=filtered.filter(v=>v.event_date===selected2).map(r=>'<div class="entry3"><strong>'+h(r.title)+'</strong> · '+h(r.category)+' · '+h(r.event_time?.slice(0,5)||'全天')+' <button data-event="'+h(r.id)+'">編輯</button>'+(r.notes?'<div>'+h(r.notes)+'</div>':'')+'</div>').join('');
-  $('calEvents').innerHTML=entries+rows2(all.filter(v=>v.date===selected2));
+  $('calEvents').innerHTML=entries+links5(all.filter(v=>v.date===selected2));
 }
 function people3(all){
   const month=$('peopleMonth').value||monthNow;
@@ -225,8 +230,9 @@ function people3(all){
   $('peopleRows').innerHTML=listed.map(name=>{
     const jobs=scope.filter(v=>v.owner===name), done=jobs.filter(v=>v.done).length;
     const open=jobs.length-done, overdue=jobs.filter(v=>!v.done&&v.date<today()).length;
-    return '<tr><th>'+h(name||'未分配')+'</th><td>'+jobs.filter(v=>v.type==='影片').length+'</td><td>'+jobs.filter(v=>v.type==='待辦').length+'</td><td>'+open+'</td><td>'+overdue+'</td><td>'+(jobs.length?Math.round(done/jobs.length*100)+'%':'—')+'</td><td>'+(name?'<button data-assign="'+h(name)+'">分配待辦</button>':'')+'</td></tr>';
+    return '<tr><th>'+h(name||'未分配')+'</th><td>'+jobs.filter(v=>v.type==='影片').length+'</td><td>'+jobs.filter(v=>v.type==='待辦').length+'</td><td>'+open+'</td><td>'+overdue+'</td><td>'+(jobs.length?Math.round(done/jobs.length*100)+'%':'—')+'</td><td><button data-person5="'+h(name)+'">編輯工作</button> '+(name?'<button data-assign="'+h(name)+'">分配待辦</button>':'')+'</td></tr>';
   }).join('')||'<tr><td colspan="7">暫無人員工作資料</td></tr>';
+  personDetails5();
 }
 function renderHours3(){
   const d=$('hoursDate').value||today(), [ms,me]=monthBounds3(d), ws=week3(d), we=shift3(ws,6);
@@ -331,7 +337,8 @@ function clear3(){
   focusPending3=null;focusDay3=null;
   $('focusRetry').classList.add('hidden');
   $('focusStatus').textContent='';
-  for(const id of ['eventDialog','socialDialog'])if($(id).open)$(id).close();
+  personFilter5=null;
+  for(const id of ['eventDialog','socialDialog','calWorkDialog5'])if($(id).open)$(id).close();
   status3('');renderHours3();renderSocial3();
 }
 $('eventFilter').innerHTML=opt3(categories3,'全部分類');
@@ -351,6 +358,8 @@ for(const button of document.querySelectorAll('[data-topic4]'))button.onclick=()
 };
 $('newSocial').onclick=()=>editReport3();
 $('calEvents').onclick=e=>{
+  const item=e.target.closest('[data-item5]');
+  if(item){editItem5(item);return;}
   const id=e.target.closest('[data-event]')?.dataset.event;
   if(id)editCalendar3(events3.find(r=>r.id===id));
 };
@@ -359,6 +368,8 @@ $('socialRows').onclick=e=>{
   if(id)editReport3(social3.find(r=>r.id===id));
 };
 $('peopleRows').onclick=e=>{
+  const editor=e.target.closest('[data-person5]');
+  if(editor){personFilter5=editor.dataset.person5;personDetails5();$('personName5').scrollIntoView({block:'nearest'});return;}
   const button=e.target.closest('[data-assign]');
   if(!button)return;
   show2('work');workReset();$('workOwner').value=button.dataset.assign;$('workTitle').focus();
@@ -419,6 +430,126 @@ $('csv3').onclick=()=>{
   const link=document.createElement('a');link.href=url;link.download='mediaflow-social-'+month+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 $('focusRetry').onclick=saveFocus3;
+
+
+const track5=v=>v.done?'#74927a':v.status.includes('剪輯')?'#c89450':v.status.includes('確認')?'#82abbc':'#bb736d';
+function links5(list){
+  return list.map(v=>'<div class="entry3"><strong>'+h(v.title)+'</strong> <span class="muted">'+h(v.type)+' · '+h(v.status)+' · '+h(v.owner||'未分配')+'</span> <button class="itemEdit5" data-item5="'+h(v.id)+'" data-type5="'+h(v.type)+'">編輯</button></div>').join('')||'<p class="muted">沒有工作安排</p>';
+}
+function editItem5(button){
+  if(button.dataset.type5==='影片'){show2('video');openForm(Number(button.dataset.item5));return;}
+  show2('work');editWork5(button.dataset.item5);
+}
+function editWork5(id){
+  const v=work.find(x=>x.id===id);
+  if(!v)return;
+  workEdit=v.id;$('workTitle').value=v.title;$('workOwner').value=v.owner;$('workStart').value=v.start_date||'';$('workDue').value=v.due_date;
+  $('workSave').textContent='儲存修改';$('workCancel').classList.remove('hidden');$('workTitle').focus();
+}
+function home5(all){
+  const today5=today(), start=week3(today5), end=shift3(start,6);
+  const dates=Array.from({length:7},(_,i)=>shift3(start,i));
+  const rows=all.filter(v=>v.date>=start&&(v.start||v.date)<=end).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);
+  $('homeTimeline5').innerHTML='<span></span>'+dates.map(d=>'<span>'+d.slice(8)+'</span>').join('')+rows.map(v=>{
+    const from=v.start&&v.start<=v.date?v.start:v.date;
+    const left=Math.max(0,(stamp3(from)-stamp3(start))/dayMs3)+2;
+    const right=Math.min(6,(stamp3(v.date)-stamp3(start))/dayMs3)+3;
+    return '<span class="homeName5" title="'+h(v.title)+'">'+h(v.title)+'</span><i aria-hidden="true" style="--track5:'+track5(v)+';grid-column:'+left+'/'+right+'"></i>';
+  }).join('');
+  $('homeTimelineEmpty5').classList.toggle('hidden',rows.length>0);
+  const [first,last]=monthBounds3(today5);
+  const offset=new Date(stamp3(first)).getUTCDay();
+  const scheduled=new Set([...all.map(v=>v.date),...events3.map(v=>v.event_date)]);
+  $('homeMini5').innerHTML=['日','一','二','三','四','五','六'].map(d=>'<b>'+d+'</b>').join('')+'<span></span>'.repeat(offset)+Array.from({length:Number(last.slice(8))},(_,i)=>{
+    const d=shift3(first,i);
+    return '<button data-home-day="'+d+'" aria-label="'+d+'" class="'+(d===today5?'isToday5 ':'')+(scheduled.has(d)?'has5':'')+'">'+(i+1)+'</button>';
+  }).join('');
+  $('homeMonth5').textContent=Number(today5.slice(5,7))+' 月';
+  const clients=[...new Set(data.map(v=>v.client).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-Hant'));
+  $('clientBox5').classList.toggle('hidden',!clients.length);
+  $('clientLinks5').innerHTML=clients.map(c=>'<button data-client5="'+h(c)+'">'+h(c)+'</button>').join('');
+}
+const wall5=['🐱','🏸','🏓','🐾','🏸','🐱'];
+$('wall5').innerHTML=Array.from({length:80},(_,i)=>wall5[(i+Math.floor(i/10))%wall5.length]==='🏓'?'<span class="pickle5"></span>':'<span>'+wall5[(i+Math.floor(i/10))%wall5.length]+'</span>').join('');
+$('home2').addEventListener('click',e=>{
+  const nav=e.target.closest('[data-go5]'), date=e.target.closest('[data-home-day]'), client=e.target.closest('[data-client5]');
+  if(nav){show2(nav.dataset.go5);return;}
+  if(date){
+    selected2=date.dataset.homeDay;$('calMonth').value=selected2.slice(0,7);show2('calendar');void refreshCloud3();return;
+  }
+  if(client){clientFilter=client.dataset.client5;$('month').value=today().slice(0,7);show2('video');render();}
+});
+function newCalendarWork5(date){
+  const form=$('calWorkForm5');
+  fill3(form,{start_date:date,due_date:date,owner:member?.name||''});
+  $('calWorkDialog5').showModal();
+}
+$('calGrid').ondblclick=e=>{
+  const b=e.target.closest('[data-day]');
+  if(b)newCalendarWork5(b.dataset.day);
+};
+$('calWorkNew5').onclick=()=>newCalendarWork5(selected2);
+$('calWorkForm5').onsubmit=e=>{
+  e.preventDefault();
+  const form=e.currentTarget, fields=read3(form);
+  fields.title=fields.title.trim();fields.owner=fields.owner.trim();fields.start_date=fields.start_date||null;
+  change3(async()=>{
+    if(fields.start_date&&fields.start_date>fields.due_date)throw Error('開始日期不得晚於截止日期');
+    await write3('work_tasks',null,fields);
+    selected2=fields.due_date;$('calMonth').value=selected2.slice(0,7);$('calWorkDialog5').close();await workLoad();
+  },form);
+};
+let personFilter5=null;
+function personDetails5(){
+  const panel=$('personDetail5');
+  panel.classList.toggle('hidden',personFilter5===null);
+  if(personFilter5===null)return;
+  const scope=$('peopleMonth').value||monthNow;
+  $('personName5').textContent=(personFilter5||'未分配')+' · '+scope;
+  $('personJobs5').innerHTML=links5(items2().filter(v=>v.owner===personFilter5&&v.date.startsWith(scope)));
+}
+$('personDetail5').onclick=e=>{
+  const b=e.target.closest('[data-item5]');
+  if(b)editItem5(b);
+};
+$('personClose5').onclick=()=>{personFilter5=null;personDetails5();};
+const widget5=$('focusToggle').closest('aside'), handle5=$('focusToggle');
+let drag5=null,suppress5=false;
+const place5=(x,y)=>{
+  const w=widget5.offsetWidth,h=widget5.offsetHeight;
+  widget5.style.left=Math.round(Math.max(4,Math.min(x,innerWidth-w-4)))+'px';
+  widget5.style.top=Math.round(Math.max(4,Math.min(y,innerHeight-h-4)))+'px';
+  widget5.style.right='auto';widget5.style.bottom='auto';
+};
+function fitWidget5(){
+  if(!widget5.style.left)return;
+  place5(parseFloat(widget5.style.left),parseFloat(widget5.style.top));
+}
+handle5.addEventListener('pointerdown',e=>{
+  if(e.button!==0||!e.isPrimary)return;
+  const rect=widget5.getBoundingClientRect();
+  suppress5=false;
+  drag5={id:e.pointerId,x:e.clientX,y:e.clientY,left:rect.left,top:rect.top,moved:false};
+  handle5.setPointerCapture(e.pointerId);
+});
+handle5.addEventListener('pointermove',e=>{
+  if(!drag5||drag5.id!==e.pointerId)return;
+  const dx=e.clientX-drag5.x,dy=e.clientY-drag5.y;
+  if(!drag5.moved&&Math.hypot(dx,dy)<6)return;
+  drag5.moved=true;
+  place5(drag5.left+dx,drag5.top+dy);
+});
+for(const event of ['pointerup','pointercancel'])handle5.addEventListener(event,e=>{
+  if(!drag5||drag5.id!==e.pointerId)return;
+  suppress5=drag5.moved;
+  drag5=null;
+});
+handle5.addEventListener('click',e=>{
+  if(!suppress5||e.detail===0)return;
+  e.preventDefault();e.stopImmediatePropagation();suppress5=false;
+},true);
+handle5.addEventListener('click',()=>requestAnimationFrame(fitWidget5));
+window.addEventListener('resize',fitWidget5);
 
 setInterval(tick2,250);paint2();show2('home');
 
