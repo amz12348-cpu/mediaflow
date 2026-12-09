@@ -1,0 +1,46 @@
+
+#app .videoList14{width:100%;min-width:0;border-collapse:collapse;background:#fffbf3ef}
+#app .videoList14 :is(th,td){padding:10px 10px;text-align:left;vertical-align:middle}
+#app .videoList14 th{white-space:nowrap}
+#app .videoList14 td{border-bottom:1px solid #e5dacb}
+.videoName14{min-width:180px;max-width:365px;overflow-wrap:anywhere;font-weight:680;line-height:1.4}
+.videoName14 .overdue{display:block;font-size:12px;margin-top:3px}
+.videoDate14{white-space:nowrap;font-variant-numeric:tabular-nums}
+.videoDate14 .muted{font-size:12px}
+.videoOps14{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+#app .videoList14 button,#app .videoList14 select{min-height:32px;font-size:12px;padding:4px 7px}
+#app .videoList14 select{width:100%;min-width:105px}
+#app #videoPanel .videoEdit14{border:1px solid var(--rule);border-radius:10px;padding:15px;margin-bottom:13px;background:#fffaf2}
+#app #videoPanel .videoEdit14 h2{margin:0 0 10px}
+#app .timeline button.ganttSlot13,#app .timeline button.ganttSlot13.inRange13{
+  display:flex;justify-content:stretch;align-items:center;min-width:0;padding:0 2px;background:transparent;border-bottom:1px solid #eee4d8;
+}
+#app .timeline .ganttSlot13 .slotNote14{
+  display:block;width:100%;min-height:20px;line-height:20px;padding:0 4px;border-radius:4px;
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;font-size:11px;
+  font-weight:650;opacity:1;color:#2b231e;background:transparent;
+}
+#app .timeline .ganttSlot13.inRange13 .slotNote14{background:color-mix(in srgb,var(--track13) 62%,#fff8ee)}
+#app .timeline .ganttSlot13.hasNote14:not(.inRange13) .slotNote14{background:#efe0d9;color:#6d3440}
+#app .timeline .ganttSlot13:not(.inRange13):not(.hasNote14):hover .slotNote14::after{content:"＋";display:block;text-align:center;color:var(--wine)}
+.wall5 .motifCat14,.wall5 .motifRacket14,.wall5 .motifShuttle14{position:relative;display:block;width:1em;height:1em}
+.wall5 .motifCat14{
+  width:1.08em;height:.76em;border:1px solid #a96b53;border-radius:51% 49% 46% 45%;
+  background:radial-gradient(circle at 32% 47%,#684637 0 6%,transparent 7%),radial-gradient(circle at 68% 47%,#684637 0 6%,transparent 7%),radial-gradient(circle at 50% 65%,#b57175 0 6%,transparent 7%),radial-gradient(ellipse at 19% 62%,#efb0a0 0 8%,transparent 9%),radial-gradient(ellipse at 81% 62%,#efb0a0 0 8%,transparent 9%),#f6d6ae;
+}
+.wall5 .motifCat14::before,.wall5 .motifCat14::after{content:"";position:absolute;z-index:-1;top:-25%;width:36%;height:58%;background:#e9a998;border:2px solid #a96b53;border-radius:27% 85% 22% 13%;transform:rotate(-18deg)}
+.wall5 .motifCat14::before{left:1%}.wall5 .motifCat14::after{right:1%;transform:scaleX(-1) rotate(-18deg)}
+.wall5 .motifRacket14::before{content:"";position:absolute;left:20%;top:0;width:58%;height:58%;border:2px solid #746e91;border-radius:47%;background:repeating-linear-gradient(90deg,#9fa1ba 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,#9fa1ba 0 1px,transparent 1px 4px)}
+.wall5 .motifRacket14::after{content:"";position:absolute;left:50%;top:62%;width:13%;height:38%;border-radius:5px;background:#746e91}
+.wall5 .motifShuttle14::before{content:"";position:absolute;inset:4% 10% 28%;clip-path:polygon(0 5%,26% 0,50% 7%,74% 0,100% 5%,70% 100%,30% 100%);background:repeating-linear-gradient(105deg,#faf2df 0 5px,#a89aaa 5px 7px)}
+.wall5 .motifShuttle14::after{content:"";position:absolute;left:33%;top:69%;width:34%;height:23%;border-radius:0 0 45% 45%;background:#af7672}
+@media(max-width:950px){#app .videoList14 :is(th,td){padding:8px 6px}.videoName14{min-width:130px}}
+@media(max-width:760px){
+  #app .videoList14,#app .videoList14 tbody{display:block;background:transparent}
+  #app .videoList14 thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #app .videoList14 tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;background:#fffbf4;border:1px solid #e5dacb;border-radius:10px;margin:0 0 8px;padding:5px 8px}
+  #app .videoList14 td{display:block;border:0;padding:5px 2px;min-width:0}
+  #app .videoList14 td[data-label]::before{content:attr(data-label);display:block;color:#77665b;font-size:11px;margin-bottom:2px}
+  #app .videoList14 td:first-child,#app .videoList14 .videoOpsCell14{grid-column:1/-1}
+  .videoName14{max-width:none}
+}
