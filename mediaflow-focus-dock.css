@@ -1,0 +1,43 @@
+
+/* Compact dock and expanded controls share one visual surface. */
+#app .floatToy5,#app .floatToy5.compact{
+  --dock-paper:#fffbf4;--dock-ink:#382824;--dock-accent:#762d3b;--dock-line:#e7d6c7;
+  width:min(244px,calc(100vw - 20px));align-items:stretch;border-radius:19px;
+  background:var(--dock-paper);border:1px solid var(--dock-line);color:var(--dock-ink);
+  box-shadow:0 12px 30px #502e2c27,0 2px 6px #502e2c12;
+}
+#app .floatToy5.compact{width:143px;border-radius:17px}
+#app .floatToy5 #focusToggle{
+  height:68px;width:100%;display:grid;grid-template-columns:60px minmax(0,1fr);
+  align-items:center;padding:0 10px 0 3px;gap:0;background:transparent;border:0;border-radius:inherit;
+  color:var(--dock-ink);box-sizing:border-box;
+}
+#app .floatToy5 #focusToggle .timerPose10{
+  position:relative;left:auto;top:auto;transform:none;width:60px;height:60px;filter:none;
+}
+#app .floatToy5 #focusToggle .toyCue5{
+  position:static;display:flex;align-items:center;justify-content:space-between;gap:5px;
+  font-size:13px;background:none;color:var(--dock-accent);border-radius:0;padding:0;box-shadow:none;
+}
+#app .floatToy5 .dockTitle12{display:none;font-size:14px;font-weight:750;white-space:nowrap;color:var(--dock-ink)}
+#app .floatToy5:not(.compact) .dockTitle12{display:block}
+#app .floatToy5:not(.compact) #focusMini{display:none}
+#app .floatToy5 #focusMini{font-size:19px;font-weight:750}
+#app .floatToy5 #focusChevron{
+  display:grid;place-items:center;flex:none;width:21px;height:21px;border-radius:50%;
+  background:#f2e5dc;font-size:13px;line-height:1;color:var(--dock-accent);
+}
+#app .floatToy5 #focusBody{
+  width:auto;margin:0 10px 10px;padding:9px 3px 0;max-height:calc(100dvh - 105px);
+  border:0;border-radius:0;border-top:1px solid var(--dock-line);
+  background:transparent;box-shadow:none;color:var(--dock-ink);
+}
+.dockRead12{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+#app .floatToy5 #focusClock{font-size:36px;line-height:1;letter-spacing:-.04em;margin:0;color:var(--dock-accent)}
+#app .floatToy5 #focusState10{padding:3px 7px;border-radius:20px;background:#f5e8df;color:var(--dock-accent);white-space:nowrap}
+.dockControls12{display:grid;grid-template-columns:1fr auto auto;gap:5px;align-items:center}
+#app .floatToy5 #focusBody .dockControls12 :is(button,select){width:100%;min-height:33px}
+#app .floatToy5 #focusStart{background:var(--dock-accent);color:var(--dock-paper);border-color:var(--dock-accent)}
+#app .floatToy5 #focusLog6{margin-top:7px;background:var(--dock-paper);color:var(--dock-accent);border:1px solid var(--dock-line)}
+#app .floatToy5 #focusStatus:empty{display:none}
+#app .floatToy5 #focusTotal{color:#62544b;margin-top:7px}
