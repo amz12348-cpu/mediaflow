@@ -1,0 +1,47 @@
+
+/* The same molded cat face is used in both timer sizes. */
+.focus2 .toyLabel4{margin-right:auto;font-weight:650;letter-spacing:.04em}
+.focus2.compact .toyLabel4,.focus2:not(.compact) #focusMini{display:none}
+.focus2:not(.compact){padding:9px}
+.focus2 #focusToggle{min-height:40px}
+.focus2 #focusBody{padding:0 4px 5px}
+.toyStage4{
+  height:156px;display:grid;place-items:center;position:relative;overflow:hidden;
+  border-radius:9px;background:radial-gradient(ellipse at 49% 33%,#ffe9bd,#e8b47b 76%,#d19a68);
+  box-shadow:inset 0 0 0 1px #f9e1b9b3
+}
+.toyStage4::before{
+  content:"";position:absolute;width:230px;height:48px;left:50%;bottom:-7px;transform:translateX(-50%);
+  border-radius:50%;background:radial-gradient(ellipse,#782f2b66,transparent 65%)
+}
+.toyCat4{
+  position:relative;display:block;width:142px;height:136px;
+  --clay:linear-gradient(138deg,#f5c18a 10%,#df9b64 48%,#b7684f 100%);
+  --cream:radial-gradient(ellipse at 40% 23%,#fff7db,#f1d5b4 83%,#d8af8e)
+}
+.toyBase4,.toyTail4,.toyBody4,.toyHead4,.toyEar4,.toyEyes4,.toyMuzzle4,.toyPaws4{display:block;position:absolute}
+.toyBase4{width:113px;height:23px;top:108px;left:13px;border-radius:50%;background:linear-gradient(#8d3c48 25%,#5e2732 80%);box-shadow:0 5px 5px #713a3559,inset 0 2px #e2a18b}
+.toyTail4{width:45px;height:42px;left:83px;top:68px;border:12px solid #c67e59;border-top-color:#e7a775;border-radius:50% 55% 55% 39%;transform:rotate(-17deg);box-shadow:3px 4px 4px #77403a30,inset 2px 2px 3px #773f3680}
+.toyBody4{width:63px;height:60px;left:36px;top:57px;border-radius:49% 50% 43% 42%;background:var(--clay);box-shadow:inset -6px -4px 12px #9e543d50,2px 4px 8px #713b343e}
+.toyBody4::after{content:"";position:absolute;inset:13px 11px 3px 12px;border-radius:55% 51% 45% 46%;background:var(--cream)}
+.toyHead4{width:84px;height:62px;left:25px;top:21px;border-radius:46% 48% 44% 45%;background:var(--clay);box-shadow:inset 3px 3px 7px #ffe4b17a,inset -5px -6px 12px #9d533c55,0 5px 7px #7e3b365e}
+.toyEar4{width:31%;height:57%;top:-22%;border-radius:65% 24% 45% 30%;background:var(--clay);box-shadow:inset 2px 1px 4px #fbd6a5;transform:rotate(-25deg);z-index:-1}
+.toyEar4:nth-child(1){left:2%}.toyEar4:nth-child(2){right:2%;transform:scaleX(-1) rotate(-25deg)}
+.toyEar4::after{content:"";position:absolute;inset:22% 21% 15%;border-radius:58% 22% 45% 26%;background:linear-gradient(#e3a493,#ac5f5d);box-shadow:inset 2px 2px 4px #9e565755}
+.toyHead4{isolation:isolate}
+.toyHead4::before{content:"";position:absolute;top:4%;left:46%;width:9%;height:21%;border-radius:40% 45% 50% 55%;background:#97523c66;box-shadow:-8px -1px #97523c42,8px -1px #97523c42}
+.toyEyes4{inset:0;z-index:1}
+.toyEyes4::before,.toyEyes4::after{content:"";position:absolute;top:40%;width:11%;height:17%;border-radius:52%;background:radial-gradient(circle at 30% 25%,#fff8dd 0 13%,#41291e 22%,#2c211c 70%);box-shadow:0 1px 1px #914b4455}
+.toyEyes4::before{left:23%}.toyEyes4::after{right:23%}
+.toyMuzzle4{width:53%;height:39%;left:23.5%;top:54%;border-radius:47% 48% 48% 48%;background:var(--cream);box-shadow:0 2px 2px #96473b30}
+.toyMuzzle4::before{content:"";position:absolute;left:41%;top:9%;width:19%;height:25%;border-radius:38% 39% 70% 69%;background:#8e4850}
+.toyMuzzle4::after{content:"";position:absolute;top:35%;left:38%;width:24%;height:32%;border-bottom:1px solid #955958;border-radius:0 0 50% 50%}
+.toyPaws4{left:36px;top:102px;width:23px;height:14px;border-radius:64% 57% 43% 43%;background:var(--cream);box-shadow:0 2px 3px #642c2f41}
+.toyPaws4::after{content:"";position:absolute;left:38px;inset-block:0;width:100%;border-radius:inherit;background:var(--cream);box-shadow:inherit}
+.focus2 .toyMini4{display:none}
+.focus2.compact .toyMini4{display:block;width:32px;height:32px;flex:none;border-radius:50%;position:relative;background:#e8b47b;overflow:hidden}
+.toyMini4 .toyHead4{left:5px;top:8px;width:22px;height:18px}
+.toyMini4 .toyHead4::before{box-shadow:-2px -1px #97523c42,2px -1px #97523c42}
+.toyMini4 .toyMuzzle4::after{display:none}
+#focusClock{display:block;margin:6px 0 3px;line-height:1.2}
+@media(max-height:480px){.toyStage4{height:104px}.toyStage4 .toyCat4{transform:scale(.75)}}
