@@ -1,0 +1,3 @@
+#app #quickMessage:empty{display:none}
+#app #quickTitle[aria-invalid="true"]{border-color:#8e303b}
+#app #quickForm17 button:disabled{opacity:.7;cursor:wait}
