@@ -339,7 +339,6 @@ function calendar3(all, keepGrid=false){
   const category=$('eventFilter').value, filtered=events3.filter(r=>!category||r.category===category);
   const byDate=new Map();
   for(const r of [...filtered].sort((a,b)=>(a.event_time||'').localeCompare(b.event_time||''))) addPreview(r.event_date,r.category,r.title);
-  for(const r of all)addPreview(r.date,r.type,r.title);
   function addPreview(date,icon,title){
     if(!byDate.has(date))byDate.set(date,[]);
     byDate.get(date).push({icon,title});
@@ -349,7 +348,7 @@ function calendar3(all, keepGrid=false){
     const d=shift3(first,i), rows=byDate.get(d)||[];
     const preview=rows.slice(0,3).map(r=>'<span class="dayLine19">'+eventSymbol6(r.icon)+'<span class="dayText19">'+h(r.title)+'</span></span>').join('');
     const remainder=rows.length>3?'<small class="dayExtra19">＋'+(rows.length-3)+'</small>':'';
-    return '<button data-day="'+d+'" aria-label="'+d+'，'+rows.length+' 項" aria-pressed="'+(d===selected2)+'" class="'+(d===selected2?'selected ':'')+(d===today()?'today3':'')+'"><span class="dayNum19">'+(i+1)+'</span>'+preview+remainder+'</button>';
+    return '<button data-day="'+d+'" aria-label="'+d+'，'+rows.length+' 項行程" aria-pressed="'+(d===selected2)+'" class="'+(d===selected2?'selected ':'')+(d===today()?'today3':'')+'"><span class="dayNum19">'+(i+1)+'</span>'+preview+remainder+'</button>';
   }).join('')+'<div class="calBlank5"></div>'.repeat((7-(offset+count)%7)%7);
   for(const cell of grid.querySelectorAll('[data-day]')){
     const selected=cell.dataset.day===selected2;
