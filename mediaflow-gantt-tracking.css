@@ -1,0 +1,6 @@
+
+.trackList18{max-height:min(42vh,320px);overflow:auto;margin-top:10px;border:1px solid var(--rule);border-radius:8px;background:#fffaf3}
+#app .trackList18 label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;padding:8px 9px;margin:0;border-bottom:1px solid var(--rule);cursor:pointer}
+#app .trackList18 input{width:16px;height:16px;margin:3px 0 0;accent-color:var(--wine)}
+.trackList18 strong{display:block;overflow-wrap:anywhere}.trackList18 small{display:block;color:var(--muted)}
+.trackList18 p{padding:0 9px}
