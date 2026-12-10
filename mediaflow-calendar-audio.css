@@ -1,0 +1,21 @@
+
+#app .homeGrid19{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+#app .homeGrid19 .weeklyBox19{grid-column:1/-1}
+#app .homeGrid19 .calendarBox19,#app .homeGrid19 .todayBox19{min-width:0;grid-row:auto}
+#app .homeGrid19 .calendarBox19{display:flex;flex-direction:column}
+#app .homeGrid19 .homeMini5{flex:1;align-content:space-evenly;min-height:205px}
+#app #calGrid button[data-day]{gap:2px}
+#app #calGrid .dayNum19{flex:none;line-height:1.15}
+#app #calGrid .dayLine19{display:flex;align-items:center;width:100%;min-width:0;gap:4px;font-size:11px;line-height:15px;flex:none;text-align:left}
+#app #calGrid .dayLine19 .eventIcon6{width:14px;height:14px}
+#app #calGrid .dayText19{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#app #calGrid .dayExtra19{margin:0;font-size:10px;line-height:12px}
+.calGroup19{margin:10px 0;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--panel)}
+.calGroup19 h3{font-size:15px;color:var(--wine-dark);margin:0}
+.calGroup19 .entry3:last-child{border-bottom:0}
+.focusSound19{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:6px}
+#app .focusSound19 label{display:flex;align-items:center;gap:4px;margin:0;font-size:12px;white-space:nowrap}
+#app .focusSound19 input{width:14px;height:14px;margin:0;accent-color:var(--wine)}
+#app .focusSound19 button{font-size:11px;padding:3px 5px}
+#timerToast19{position:fixed;left:16px;bottom:16px;z-index:30;max-width:calc(100vw - 32px);padding:10px 13px;border-radius:9px;background:#53242d;color:white;box-shadow:0 3px 14px #39222b3a}
+@media(max-width:800px){#app .homeGrid19{grid-template-columns:minmax(0,1fr)}#app .homeGrid19 .todayBox19{grid-row:2}#app #calGrid .dayLine19:nth-of-type(n+4){display:none}#app #calGrid .dayLine19 .eventIcon6{width:12px;height:12px}}
