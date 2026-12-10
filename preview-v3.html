@@ -96,7 +96,14 @@ body{background:var(--paper);color:var(--ink);padding-bottom:88px}
 #people3 .personNameCell12 span{display:block;overflow-wrap:anywhere}
 #app #people3 .personNameCell12 button{margin:6px 0 0;padding:3px 7px;min-height:28px;font-size:12px;white-space:nowrap;background:var(--panel);color:var(--wine-dark)}
 #people3 .ownerActions12{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
-</style><link rel="stylesheet" href="./mediaflow-focus-dock.css"><link rel="stylesheet" href="./mediaflow-task-flow.css"><link rel="stylesheet" href="./mediaflow-neat-work-shuttle.css"><link rel="stylesheet" href="./mediaflow-calendar-form.css"><link rel="stylesheet" href="./mediaflow-home-fold.css"><link rel="stylesheet" href="./mediaflow-quick-add.css"><link rel="stylesheet" href="./mediaflow-gantt-tracking.css"><link rel="stylesheet" href="./mediaflow-calendar-audio.css"></head><body><div class="wall5" id="wall5" aria-hidden="true"></div><section class="wrap" id="loginPanel"><div class="loginCard4"><div class="brand4"><span class="brandMark4" aria-hidden="true"><span class="reelMark9"><i></i></span></span><div><h1>團隊帳號登入</h1><p>MediaFlow · V3.0</p></div></div><form id="loginForm" onsubmit="return false"><p><label for="email">電子郵件</label><input id="email" type="email" placeholder="Email" required autocomplete="username"></p><p><label for="password">密碼</label><input id="password" type="password" placeholder="密碼" required autocomplete="current-password"></p><button class="primary" id="loginBtn" disabled>登入</button></form><p id="loginMessage" role="status">正在初始化登入服務…</p></div></section><main class="wrap hidden" id="app"><header class="top"><div class="brand4"><span class="brandMark4" aria-hidden="true"><span class="reelMark9"><i></i></span></span><div><h1>自媒體工作台</h1><p>MediaFlow · V3.0</p></div></div><div class="actions"><span id="profile" class="muted"></span><button id="logoutBtn">登出</button><button id="refreshBtn">重新整理</button><button id="exportBtn">匯出備份</button><button id="importBtn" class="hidden">匯入備份</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"><button class="primary" id="addBtn">＋ 新增影片</button></div></header><nav class="nav2" id="nav2"><button data-page="home"><span class="nav-icon4" aria-hidden="true">◈</span><span>今日總覽</span></button><button data-page="video"><span class="nav-icon4" aria-hidden="true">▣</span><span>影片管理</span></button><button data-page="work"><span class="nav-icon4" aria-hidden="true">▤</span><span>工作待辦</span></button><button data-page="timeline"><span class="nav-icon4" aria-hidden="true">≋</span><span>甘特圖</span></button><button data-page="calendar"><span class="nav-icon4" aria-hidden="true">▦</span><span>行事曆</span></button><button data-page="people"><span class="nav-icon4" aria-hidden="true">◎</span><span>人員工作量</span></button><button data-page="hours"><span class="nav-icon4" aria-hidden="true">◷</span><span>工時</span></button><button data-page="social"><span class="nav-icon4" aria-hidden="true">▥</span><span>成效確認</span></button></nav><section class="panel" id="home2"><div class="cover4"><div class="coverCopy4"><time id="today2"></time><h2>自媒體工作台</h2><p>The Daily Edit</p></div><div class="coverImage4 collage5"><div class="warmHero7" role="img" aria-label="穿戴墨鏡與酒紅配件的貓咪，搭配匹克球與羽球"></div></div></div><div class="overview4" id="overview4"></div><div class="desk5 homeGrid19"><section class="box5 weeklyBox19"><div class="todayHeading4"><h2>本週專案進度</h2><button data-go5="timeline">開啟甘特圖</button></div><div class="homeTimeline5" id="homeTimeline5"></div><p class="muted hidden" id="homeTimelineEmpty5">本週目前沒有工作安排</p></section><section class="box5 calendarBox19"><div class="todayHeading4"><h2>行事曆 <small id="homeMonth5"></small></h2><button data-go5="calendar">開啟行事曆</button></div><div class="homeMini5" id="homeMini5"></div></section><section class="box5 todayBox19"><div class="todayHeading4"><h2>今日工作與待辦</h2><button id="quickRefresh">更新今日工作</button></div><form id="quickForm17" class="tools quick4" novalidate><input id="quickTitle" aria-label="快速新增今日待辦" aria-describedby="quickMessage" placeholder="輸入待辦名稱" maxlength="300" required><button type="submit" id="quickAdd" class="primary">新增今日待辦</button></form><p id="quickMessage" role="status"></p><div id="todayRows"></div><details class="planner13"><summary>安排今天的工作與休息</summary><div class="tools">
+</style><link rel="stylesheet" href="./mediaflow-focus-dock.css"><link rel="stylesheet" href="./mediaflow-task-flow.css"><link rel="stylesheet" href="./mediaflow-neat-work-shuttle.css"><link rel="stylesheet" href="./mediaflow-calendar-form.css"><link rel="stylesheet" href="./mediaflow-home-fold.css"><link rel="stylesheet" href="./mediaflow-quick-add.css"><link rel="stylesheet" href="./mediaflow-gantt-tracking.css"><link rel="stylesheet" href="./mediaflow-calendar-audio.css?edition=focus-scenes"><style>
+#app .homeGrid19{align-items:start}
+#app .homeGrid19 .calendarBox19{display:block}
+#app .homeGrid19 .homeMini5{min-height:0;align-content:start}
+#app .focusSound19{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px}
+#app .focusSound19 select{min-width:0;width:100%;font-size:12px;padding:4px}
+#app .focusSound19 button{grid-column:1/-1;justify-self:start}
+</style></head><body><div class="wall5" id="wall5" aria-hidden="true"></div><section class="wrap" id="loginPanel"><div class="loginCard4"><div class="brand4"><span class="brandMark4" aria-hidden="true"><span class="reelMark9"><i></i></span></span><div><h1>團隊帳號登入</h1><p>MediaFlow · V3.0</p></div></div><form id="loginForm" onsubmit="return false"><p><label for="email">電子郵件</label><input id="email" type="email" placeholder="Email" required autocomplete="username"></p><p><label for="password">密碼</label><input id="password" type="password" placeholder="密碼" required autocomplete="current-password"></p><button class="primary" id="loginBtn" disabled>登入</button></form><p id="loginMessage" role="status">正在初始化登入服務…</p></div></section><main class="wrap hidden" id="app"><header class="top"><div class="brand4"><span class="brandMark4" aria-hidden="true"><span class="reelMark9"><i></i></span></span><div><h1>自媒體工作台</h1><p>MediaFlow · V3.0</p></div></div><div class="actions"><span id="profile" class="muted"></span><button id="logoutBtn">登出</button><button id="refreshBtn">重新整理</button><button id="exportBtn">匯出備份</button><button id="importBtn" class="hidden">匯入備份</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"><button class="primary" id="addBtn">＋ 新增影片</button></div></header><nav class="nav2" id="nav2"><button data-page="home"><span class="nav-icon4" aria-hidden="true">◈</span><span>今日總覽</span></button><button data-page="video"><span class="nav-icon4" aria-hidden="true">▣</span><span>影片管理</span></button><button data-page="work"><span class="nav-icon4" aria-hidden="true">▤</span><span>工作待辦</span></button><button data-page="timeline"><span class="nav-icon4" aria-hidden="true">≋</span><span>甘特圖</span></button><button data-page="calendar"><span class="nav-icon4" aria-hidden="true">▦</span><span>行事曆</span></button><button data-page="people"><span class="nav-icon4" aria-hidden="true">◎</span><span>人員工作量</span></button><button data-page="hours"><span class="nav-icon4" aria-hidden="true">◷</span><span>工時</span></button><button data-page="social"><span class="nav-icon4" aria-hidden="true">▥</span><span>成效確認</span></button></nav><section class="panel" id="home2"><div class="cover4"><div class="coverCopy4"><time id="today2"></time><h2>自媒體工作台</h2><p>The Daily Edit</p></div><div class="coverImage4 collage5"><div class="warmHero7" role="img" aria-label="穿戴墨鏡與酒紅配件的貓咪，搭配匹克球與羽球"></div></div></div><div class="overview4" id="overview4"></div><div class="desk5 homeGrid19"><section class="box5 weeklyBox19"><div class="todayHeading4"><h2>本週專案進度</h2><button data-go5="timeline">開啟甘特圖</button></div><div class="homeTimeline5" id="homeTimeline5"></div><p class="muted hidden" id="homeTimelineEmpty5">本週目前沒有工作安排</p></section><section class="box5 calendarBox19"><div class="todayHeading4"><h2>行事曆 <small id="homeMonth5"></small></h2><button data-go5="calendar">開啟行事曆</button></div><div class="homeMini5" id="homeMini5"></div></section><section class="box5 todayBox19"><div class="todayHeading4"><h2>今日工作與待辦</h2><button id="quickRefresh">更新今日工作</button></div><form id="quickForm17" class="tools quick4" novalidate><input id="quickTitle" aria-label="快速新增今日待辦" aria-describedby="quickMessage" placeholder="輸入待辦名稱" maxlength="300" required><button type="submit" id="quickAdd" class="primary">新增今日待辦</button></form><p id="quickMessage" role="status"></p><div id="todayRows"></div><details class="planner13"><summary>安排今天的工作與休息</summary><div class="tools">
 <label>從幾點開始 <input id="planStart13" type="time" value="09:00"></label>
 <label>安排誰的工作 <select id="planScope13"><option value="me">我的待辦與影片</option><option value="team">團隊待辦與影片</option></select></label>
 <button type="button" class="primary" id="planBuild13">產生排程建議</button><button type="button" id="planCopy13">複製給 AI</button></div>
@@ -139,7 +146,7 @@ body{background:var(--paper);color:var(--ink);padding-bottom:88px}
 <label>貼文 <input name="posts" type="number" min="0" max="2147483647" required></label><label>觸及 <input name="reach" type="number" min="0" max="2147483647" required></label>
 <label>互動 <input name="engagement" type="number" min="0" max="2147483647" required></label><label>月末追蹤者 <input name="followers" type="number" min="0" max="2147483647" required></label></div>
 <label>備註 <textarea name="notes" maxlength="2000"></textarea></label><div class="tools"><button class="primary">儲存</button><button type="button" data-close3>取消</button><button type="button" class="danger hidden" id="removeSocial">刪除</button></div><p class="formStatus3" role="status"></p></form></dialog>
-<aside class="focus2 compact floatToy5"><button id="focusToggle" aria-expanded="false" aria-controls="focusBody" aria-label="展開或縮小番茄鐘，可拖動位置" title="拖動公仔以移動番茄鐘"><div class="toyStage4 warmToy7 timerPose10" data-pose="idle" aria-hidden="true"></div><span class="toyCue5"><span class="dockTitle12">專注番茄鐘</span><span id="focusMini">25:00</span><span id="focusChevron">＋</span></span></button><div id="focusBody" class="hidden"><div class="dockRead12"><strong id="focusClock">25:00</strong><span id="focusState10" aria-live="polite">未計時</span></div><div class="dockControls12"><button id="focusStart">開始</button><button id="focusReset">重設</button><select id="focusLength" aria-label="計時模式"><option value="25">25 分</option><option value="50">50 分</option><option value="5">休息 5 分</option></select></div><button id="focusLog6" class="primary" type="button">結束並計入工時</button><div class="focusSound19"><label><input type="checkbox" id="focusNoise19"> 白噪音</label><button type="button" id="focusNotify19">開啟桌面通知</button></div><small id="focusTotal"></small><small id="focusStatus" role="status"></small><button id="focusRetry" class="hidden">重試同步</button></div></aside><div id="timerToast19" role="status" aria-live="polite" class="hidden"></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<aside class="focus2 compact floatToy5"><button id="focusToggle" aria-expanded="false" aria-controls="focusBody" aria-label="展開或縮小番茄鐘，可拖動位置" title="拖動公仔以移動番茄鐘"><div class="toyStage4 warmToy7 timerPose10" data-pose="idle" aria-hidden="true"></div><span class="toyCue5"><span class="dockTitle12">專注番茄鐘</span><span id="focusMini">25:00</span><span id="focusChevron">＋</span></span></button><div id="focusBody" class="hidden"><div class="dockRead12"><strong id="focusClock">25:00</strong><span id="focusState10" aria-live="polite">未計時</span></div><div class="dockControls12"><button id="focusStart">開始</button><button id="focusReset">重設</button><select id="focusLength" aria-label="計時模式"><option value="25">25 分</option><option value="50">50 分</option><option value="5">休息 5 分</option></select></div><button id="focusLog6" class="primary" type="button">結束並計入工時</button><div class="focusSound19"><label><input type="checkbox" id="focusNoise19"> 背景音</label><select id="focusScene20" aria-label="專注音景"><option value="rain">細雨</option><option value="cafe">咖啡廳人聲</option><option value="fire">壁爐木柴</option><option value="ocean">海浪</option><option value="stream">溪流</option><option value="wind">林間微風</option><option value="white">純白噪音</option></select><button type="button" id="focusNotify19">開啟桌面通知</button></div><small id="focusTotal"></small><small id="focusStatus" role="status"></small><button id="focusRetry" class="hidden">重試同步</button></div></aside><div id="timerToast19" role="status" aria-live="polite" class="hidden"></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 (()=>{'use strict';const KEY='mediaflow-lite-v14-data',STAGES=['腳本','拍攝','粗剪剪輯','精修剪輯','待客戶確認','待上片','已上片'], legacyStage6={'腳本／拍攝':'腳本','腳本/拍攝':'腳本','剪輯中':'粗剪剪輯'};const $=id=>document.getElementById(id);const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const monthNow=today().slice(0,7);let data=[],editId=null,lastClient='',lastOwner='',clientFilter='all';let member=null,busy=false;const db=window.supabase?.createClient('https://iilfpgbumppsswsdgjxw.supabase.co','sb_publishable_zJoOnK8ODXMX6RtLuPMovg_fM6LxaW3');function message(s){$('message').textContent=s}function unpack(v){return {id:v.id,title:v.title??'',client:v.client??'',owner:v.owner??'',start:v.start_date??'',date:v.due_date??'',status:legacyStage6[v.status]??v.status??STAGES[0]}}async function load(){const {data:rows,error}=await db.from('videos').select('id,title,client,owner,start_date,due_date,status').order('id',{ascending:false});if(error)throw error;data=rows.map(unpack);render();refresh2()}async function enter(user){const {data:m,error}=await db.from('team_members').select('name,role,active').eq('user_id',user.id).maybeSingle();if(error)throw error;if(!m?.active)throw Error('此帳號未啟用團隊權限');member=m;restoreTracking18(user.id);await load();$('profile').textContent=m.name+' · '+m.role;$('loginPanel').classList.add('hidden');$('app').classList.remove('hidden')}function reset(){member=null;trackingKey18=null;tracked18=null;data=[];work=[];clear3();run2=false;total2=0;reset2();refresh2();workPeople=[];workReset();workRender();closeForm();render();$('app').classList.add('hidden');$('loginPanel').classList.remove('hidden')}async function task(fn){if(busy||!member)return;busy=true;try{await fn()}catch(e){message('操作失敗：'+e.message);try{await load()}catch{} }finally{busy=false}}const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));$('month').value=monthNow;function current(){const q=$('search').value.toLowerCase().trim(),m=$('month').value;return data.filter(v=>v.date.slice(0,7)===m&&(clientFilter==='all'||v.client===clientFilter)&&(v.title+' '+v.client+' '+v.owner).toLowerCase().includes(q)).sort((a,b)=>{const mode=$('sort').value;if(mode==='recent')return b.id-a.id;if(mode==='date')return a.date.localeCompare(b.date);const p=v=>v.status==='已上片'?2:v.date<today()?0:1;return p(a)-p(b)||a.date.localeCompare(b.date)})}function render(){const clients=[...new Set(data.map(v=>v.client))].sort();$('clientFilter').innerHTML='<option value="all">全部客戶</option>'+clients.map(c=>'<option value="'+h(c)+'">'+h(c)+'</option>').join('');if(clientFilter!=='all'&&!clients.includes(clientFilter))clientFilter='all';$('clientFilter').value=clientFilter;const list=current(),done=list.filter(v=>v.status==='已上片').length,pending=list.length-done;const stat=[['影片總數',list.length],['已上片',done],['待處理',pending]];$('stats').innerHTML=stat.map(([k,v])=>'<div class="stat"><span class="muted">'+k+'</span><strong>'+v+'</strong></div>').join('');const rate=list.length?Math.round(done/list.length*100):0;$('rate').textContent=rate+'%';$('bar').style.width=rate+'%';$('count').textContent=list.length+' 支影片';$('rows').innerHTML=list.map(v=>{
   const overdue=v.status!=='已上片'&&v.date<today();
   const stage=STAGES.indexOf(v.status), next=stage>=0?STAGES[stage+1]:'';
@@ -1065,10 +1072,78 @@ $('trackForm18').onsubmit=e=>{e.preventDefault();saveTracking18(new Set(draftTra
 $('trackAll18').onclick=()=>saveTracking18(null);
 
 
-let timerAudio19, noiseSource19, noiseBuffer19, toastTimer19;
-const soundToggle19=$('focusNoise19');
-try{soundToggle19.checked=localStorage.getItem('mediaflow:focus-noise')==='yes';}catch{}
-function stopNoise19(){if(noiseSource19){noiseSource19.stop();noiseSource19=null;}}
+let timerAudio19, noiseSource19, noiseBuffer19, bufferedScene20, toastTimer19;
+const soundToggle19=$('focusNoise19'), soundScene20=$('focusScene20');
+try{
+  soundToggle19.checked=localStorage.getItem('mediaflow:focus-noise')==='yes';
+  const saved=localStorage.getItem('mediaflow:focus-scene');
+  if([...soundScene20.options].some(option=>option.value===saved))soundScene20.value=saved;
+}catch{}
+
+function createScene20(context, scene){
+  const rate=16000, length=rate*18, overlap=rate/2;
+  const buffer=context.createBuffer(1,length,rate);
+  const samples=buffer.getChannelData(0), intro=new Float32Array(overlap);
+  const turn=2*Math.PI;
+  const voices=[{pitch:118,phase:0,offset:.7},{pitch:167,phase:0,offset:2.4},{pitch:203,phase:0,offset:4.1}];
+  let slow=0, smooth=0, mid=0, crackle=0, drops=0;
+  for(let i=0;i<length+overlap;i++){
+    const t=i/rate, white=Math.random()*2-1;
+    slow+=.003*(white-slow);
+    smooth+=.025*(white-smooth);
+    mid+=.16*(white-mid);
+    let sample=0;
+    switch(scene){
+      case 'rain':
+        drops=Math.random()<.003?1:drops*.974;
+        sample=.27*mid+.1*white+.14*drops*(white-smooth);
+        break;
+      case 'cafe': {
+        sample=.12*smooth+.14*slow;
+        for(const voice of voices){
+          const phrase=Math.max(0,Math.sin(t*1.65+voice.offset));
+          const syllable=Math.pow(.5+.5*Math.sin(t*(13+voice.offset)+voice.offset),2);
+          voice.phase+=turn*(voice.pitch+9*Math.sin(t*5+voice.offset))/rate;
+          const p=voice.phase;
+          sample+=.055*phrase*syllable*(Math.sin(2*p)+.42*Math.sin(3*p)+.27*Math.sin(5*p)+.14*Math.sin(8*p));
+        }
+        break;
+      }
+      case 'fire':
+        crackle=Math.random()<.00065?.22+Math.random()*.55:crackle*.968;
+        sample=.47*slow+.10*smooth+white*crackle*.42;
+        break;
+      case 'ocean':
+        sample=(.20*mid+.79*smooth+.48*slow)*(.20+.80*Math.pow(.5+.5*Math.sin(t*turn/6.5),2));
+        break;
+      case 'stream':
+        drops=Math.random()<.008?.25+Math.random()*.75:drops*.984;
+        sample=.45*mid+.23*smooth+.16*drops*Math.sin(t*turn*750+28*smooth);
+        break;
+      case 'wind':
+        sample=(1.3*slow+.34*smooth)*(.36+.64*Math.pow(.5+.5*Math.sin(t*1.25),2));
+        break;
+      default:
+        sample=white*.23;
+    }
+    if(i<overlap)intro[i]=sample;
+    else if(i<length)samples[i]=sample;
+    else{
+      const at=i-length, mix=at/overlap;
+      samples[at]=sample*(1-mix)+intro[at]*mix;
+    }
+  }
+  return buffer;
+}
+function stopNoise19(){
+  if(!noiseSource19)return;
+  const {source,volume}=noiseSource19;
+  noiseSource19=null;
+  const now=timerAudio19.currentTime;
+  volume.gain.cancelScheduledValues(now);
+  volume.gain.setTargetAtTime(0,now,.018);
+  source.stop(now+.09);
+}
 function startTimerAudio19(){
   const Context=window.AudioContext||window.webkitAudioContext;
   if(!Context)return;
@@ -1076,19 +1151,27 @@ function startTimerAudio19(){
     timerAudio19??=new Context();
     if(timerAudio19.state==='suspended')void timerAudio19.resume().catch(()=>{});
     if(!run2||!soundToggle19.checked||$('focusLength').value==='5'||noiseSource19)return;
-    if(!noiseBuffer19){
-      noiseBuffer19=timerAudio19.createBuffer(1,timerAudio19.sampleRate*3,timerAudio19.sampleRate);
-      const samples=noiseBuffer19.getChannelData(0);
-      for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+    if(bufferedScene20!==soundScene20.value){
+      noiseBuffer19=createScene20(timerAudio19,soundScene20.value);
+      bufferedScene20=soundScene20.value;
     }
     const source=timerAudio19.createBufferSource(), volume=timerAudio19.createGain();
-    volume.gain.value=.028;source.buffer=noiseBuffer19;source.loop=true;
-    source.connect(volume);volume.connect(timerAudio19.destination);source.start();noiseSource19=source;
+    volume.gain.value=0;source.buffer=noiseBuffer19;source.loop=true;
+    source.connect(volume);volume.connect(timerAudio19.destination);
+    source.onended=()=>{source.disconnect();volume.disconnect();};
+    source.start();
+    volume.gain.setTargetAtTime(.20,timerAudio19.currentTime,.04);
+    noiseSource19={source,volume};
   }catch{}
 }
 soundToggle19.onchange=()=>{
   try{localStorage.setItem('mediaflow:focus-noise',soundToggle19.checked?'yes':'no');}catch{}
   if(soundToggle19.checked)startTimerAudio19();else stopNoise19();
+};
+soundScene20.onchange=()=>{
+  try{localStorage.setItem('mediaflow:focus-scene',soundScene20.value);}catch{}
+  stopNoise19();
+  if(soundToggle19.checked&&run2)startTimerAudio19();
 };
 const notifyButton19=$('focusNotify19');
 const notifyLabel19=()=>{
