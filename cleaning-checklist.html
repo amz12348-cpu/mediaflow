@@ -8,7 +8,10 @@
 *{box-sizing:border-box}body{margin:0}main{max-width:1280px;margin:auto;padding:clamp(14px,4vw,46px)}
 h1,h2,p{margin:0}h1{font-size:clamp(28px,5vw,44px);letter-spacing:.04em}h2{font-size:19px}
 .top,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vw,22px);margin-bottom:16px}
-.panel h2{margin-bottom:10px}.toolbar,.actions,.person-head,.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.toolbar{margin-top:14px}.toolbar label{display:grid;gap:2px}
+.panel h2{margin-bottom:10px}.toolbar,.actions,.person-head,.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.toolbar{margin-top:14px}.toolbar label{display:grid;gap:4px;min-width:0}
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);align-items:end;gap:10px;max-width:680px}
+.toolbar input,.toolbar button,.toolbar select{height:44px;width:100%;line-height:1.25}
+@media(max-width:540px){.toolbar{grid-template-columns:minmax(0,1fr) max-content}.toolbar label:last-child{grid-column:1/-1}}
 button,input,select{font:inherit;color:inherit;border:1px solid #a8beb2;border-radius:7px;background:white;padding:7px 9px;min-width:0}button{cursor:pointer}button:hover{background:var(--soft)}button.primary{background:var(--green);color:white}.danger,.remove{color:#a12232}.remove{width:28px;height:28px;border:1px solid currentColor;border-radius:50%;padding:0;line-height:1}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #26755e;outline-offset:2px}
 .meta{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 24px}.meta strong{color:var(--green)}.table-wrap{overflow:auto}
@@ -20,8 +23,8 @@ html.embedded,html.embedded body{background:transparent}html.embedded main{max-w
 <header class="top">
 <h1>居家清潔檢核表</h1>
 <div class="toolbar no-print">
-<label>新增年月<input type="month" id="new-month"></label><button id="create">開啟／新增月份</button>
-<label>歷史月份<select id="history"></select></label>
+<label>檢核年月<input type="month" id="new-month"></label><button id="create">新增檢核表</button>
+<label>已儲存的檢核表<select id="history"></select></label>
 </div>
 <div class="meta"><span>年月 <strong id="month"></strong></span><span>負責人 <strong id="owners"></strong></span></div>
 </header>
@@ -61,8 +64,9 @@ function openMonth(value){
 }
 function renderHistory(){
   const months=Object.keys(library).sort().reverse();
-  $('history').innerHTML='<option value="">選擇已儲存月份</option>'+months.map(value=>'<option>'+esc(value)+'</option>').join('');
+  $('history').innerHTML='<option value="">選擇查閱月份</option>'+months.map(value=>'<option>'+esc(value)+'</option>').join('');
   $('history').value=library[month]?month:'';
+  updateMonthButton();
 }
 function rowData(group){
   return sheet.items.filter(item=>item.group===group).flatMap(item=>{
@@ -158,6 +162,10 @@ $('tables').addEventListener('change',event=>{
   }else return;
   changed();
 });
+function updateMonthButton(){
+  $('create').textContent=library[$('new-month').value]?'開啟檢核表':'新增檢核表';
+}
+$('new-month').addEventListener('input',updateMonthButton);
 $('create').onclick=()=>openMonth($('new-month').value);
 $('history').onchange=event=>{if(event.target.value)openMonth(event.target.value)};
 $('edit').onclick=()=>{editing=!editing;picked=null;renderEditor();if(editing)$('editor').scrollIntoView({block:'start'})};
