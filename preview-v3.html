@@ -246,7 +246,7 @@ $('cleaningFrame').addEventListener('load',()=>{
   new ResizeObserver(fit).observe(content);
   fit();
 });
-function show2(p){page2=p;if(p==='cleaning'&&!$('cleaningFrame').hasAttribute('src'))$('cleaningFrame').src='./cleaning-checklist.html?v=aligned-header';for(const [id,tab] of [['home2','home'],['videoStats','video'],['videoPanel','video'],['workPanel','work'],['timeline2','timeline'],['calendar2','calendar'],['people3','people'],['hours3','hours'],['social3','social'],['cleaningPanel','cleaning']])$(id).classList.toggle('hidden',p!==tab);$('nav2').querySelectorAll('button').forEach(b=>{const active=b.dataset.page===p;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});refresh2()}
+function show2(p){page2=p;if(p==='cleaning'&&!$('cleaningFrame').hasAttribute('src'))$('cleaningFrame').src='./cleaning-checklist.html?v=rename-items';for(const [id,tab] of [['home2','home'],['videoStats','video'],['videoPanel','video'],['workPanel','work'],['timeline2','timeline'],['calendar2','calendar'],['people3','people'],['hours3','hours'],['social3','social'],['cleaningPanel','cleaning']])$(id).classList.toggle('hidden',p!==tab);$('nav2').querySelectorAll('button').forEach(b=>{const active=b.dataset.page===p;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});refresh2()}
 $('calMonth').value=monthNow;$('calMonth').onchange=()=>{selected2=($('calMonth').value||monthNow)+'-01';refresh2();void refreshCloud3()};$('calGrid').onclick=e=>{const b=e.target.closest('[data-day]');if(b){selected2=b.dataset.day;calendar3(items2(),true)}};$('nav2').onclick=e=>{const button=e.target.closest('[data-page]');if(button)show2(button.dataset.page)};
 $('quickTitle').addEventListener('input',e=>{
   if(e.target.hasAttribute('aria-invalid')){$('quickMessage').textContent='';e.target.removeAttribute('aria-invalid');}
@@ -362,7 +362,7 @@ function calendar3(all, keepGrid=false){
     cell.classList.toggle('selected',selected);cell.setAttribute('aria-pressed',String(selected));
   }
   $('calDay').textContent=selected2;
-  const entries=filtered.filter(v=>v.event_date===selected2).map(r=>'<div class="entry3">'+eventSymbol6(r.category)+' <strong>'+h(r.title)+'</strong> · '+h(r.category)+' · '+h(r.event_time?.slice(0,5)||'全天')+' <button data-event="'+h(r.id)+'">編輯</button>'+(r.notes?'<div>'+h(r.notes)+'</div>':'')+'</div>').join('');
+  const entries=filtered.filter(v=>v.event_date===selected2).map(r=>'<div class="entry3">'+eventSymbol6(r.category)+' <strong>'+h(r.title)+'</strong> · '+h(r.category)+' · '+h(r.event_time?.slice(0,5)||'全天')+' <button data-event="'+h(r.id)+'">編輯</button> <button type="button" data-copy-event="'+h(r.id)+'">複製</button>'+(r.notes?'<div>'+h(r.notes)+'</div>':'')+'</div>').join('');
   const workForDay=all.filter(v=>v.date===selected2);
   const group=(name,body)=>'<section class="calGroup19"><h3>'+name+'</h3>'+body+'</section>';
   $('calEvents').innerHTML=(entries?group('行程',entries):'')+
@@ -447,12 +447,14 @@ function fill3(form,values){
   form.querySelector('.formStatus3').textContent='';
   for(const [key,value] of Object.entries(values))if(form.elements.namedItem(key))form.elements.namedItem(key).value=value??'';
 }
-function editCalendar3(row){
-  editEvent3=row?.id||null;
-  fill3($('eventForm'),row||{event_date:selected2});
-  $('eventHeading').textContent=row?'編輯行程':'新增行程';
-  $('removeEvent').classList.toggle('hidden',!row||member?.role!=='admin');
+function editCalendar3(row, copy=false){
+  editEvent3=copy?null:row?.id||null;
+  const form=$('eventForm');
+  fill3(form,copy?{...row,event_date:''}:row||{event_date:selected2});
+  $('eventHeading').textContent=copy?'複製行程到其他日期':row?'編輯行程':'新增行程';
+  $('removeEvent').classList.toggle('hidden',copy||!row||member?.role!=='admin');
   $('eventDialog').showModal();
+  if(copy)form.elements.event_date.focus();
 }
 function editReport3(row){
   editSocial3=row?.id||null;
@@ -511,8 +513,10 @@ $('newSocial').onclick=()=>editReport3();
 $('calEvents').onclick=e=>{
   const item=e.target.closest('[data-item5]');
   if(item){editItem5(item);return;}
-  const id=e.target.closest('[data-event]')?.dataset.event;
-  if(id)editCalendar3(events3.find(r=>r.id===id));
+  const copy=e.target.closest('[data-copy-event]')?.dataset.copyEvent;
+  const id=copy||e.target.closest('[data-event]')?.dataset.event;
+  const row=events3.find(r=>String(r.id)===id);
+  if(row)editCalendar3(row,Boolean(copy));
 };
 $('socialRows').onclick=e=>{
   const id=e.target.closest('[data-social]')?.dataset.social;
