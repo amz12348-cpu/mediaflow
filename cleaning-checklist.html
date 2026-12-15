@@ -18,7 +18,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 table{border-collapse:collapse;width:100%;text-align:center}th,td{border:1px solid var(--line);padding:4px 6px}th{background:var(--soft);font-weight:650}th:first-child,td:first-child{text-align:left}.owner{min-width:75px}.item{min-width:115px}.period{min-width:27px}.vertical{display:grid;justify-items:center;line-height:1.15;gap:3px}.person-item{min-width:150px}.person-item strong,.person-item span{display:block}.person-item strong:empty{display:none}.check{display:grid;justify-items:center;align-content:center;min-height:42px;cursor:pointer}.check input{margin:0;accent-color:var(--green);width:17px;height:17px}.date{font-size:11px;white-space:nowrap;color:var(--green)}
 .muted,#status{color:#50665d}.actions{padding:7px 0}.catalog,.assign{display:grid;gap:10px}.catalog{margin:12px 0}.catalog form,.person{padding:9px;border:1px solid var(--line);border-radius:8px}.catalog form input{max-width:100%}.chip{display:inline-flex;gap:5px;align-items:center;border:1px solid var(--line);background:#fafcfb;padding:3px;border-radius:8px}.chip button[data-pick]{border:0}.chip button[aria-pressed=true]{background:var(--green);color:white}.person{margin:8px 0;min-height:66px}.person .chips{margin-top:8px}.person-head input{width:155px}.editor-group{border-top:1px solid var(--line);padding-top:10px}.empty{text-align:left!important;padding:10px}.print-only{display:none}
 @media print{@page{size:A4 landscape;margin:8mm}body,main{background:white;padding:0}.no-print,#editor,#status,.check input,.planned input{display:none!important}.print-only{display:inline}.top,.panel{margin:0 0 8px;padding:4px;border:0}.table-wrap{overflow:visible}table{font-size:8pt;table-layout:auto}th,td{padding:2px}.owner,.item,.period{min-width:0}.check{min-height:16px}.date{font-size:7pt}tr{break-inside:avoid}thead{display:table-header-group}h1{font-size:18pt}}
-html.embedded,html.embedded body{background:transparent}html.embedded main{max-width:none;padding:0} @media print{.person-item{min-width:0}}</style>
+html.embedded,html.embedded body{background:transparent}html.embedded main{max-width:none;padding:0} @media print{.person-item{min-width:0}}.solo-catalog{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));align-items:start}.solo-catalog form{display:grid;gap:8px}.solo-row,.solo-add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.solo-add{padding-top:6px}.solo-row input,.solo-add input{width:100%}</style>
 <main>
 <header class="top">
 <h1>居家清潔檢核表</h1>
@@ -48,7 +48,7 @@ const clock=()=>new Date();
 const currentMonth=()=>{const now=clock();return now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')};
 const dateLabel=()=>{const now=clock();return (now.getMonth()+1)+'/'+now.getDate()};
 const validMonth=value=>/^\d{4}-(0[1-9]|1[0-2])$/.test(value);
-let library={}, month=currentMonth(), sheet, editing=false, dirty=false, picked=null;
+let library={}, month=currentMonth(), sheet, editing=false, dirty=false;
 try{library=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
 const status=message=>{$('status').textContent=message};
 function makeSheet(){
@@ -60,7 +60,7 @@ function openMonth(value){
   if(dirty&&value!==month&&!confirm('此月份有未儲存的變更，確定切換？')){renderHistory();return}
   if(sheet&&value===month)return;
   month=value;sheet=library[month]?structuredClone(library[month]):makeSheet();
-  dirty=false;editing=false;picked=null;$('new-month').value=month;render();status('');
+  dirty=false;editing=false;$('new-month').value=month;render();status('');
 }
 function renderHistory(){
   const months=Object.keys(library).sort().reverse();
@@ -90,73 +90,47 @@ function renderTables(){
           return '<td><label class="check"><input type="checkbox" data-check="'+cell+'" aria-label="'+esc([person?.name,item.name,label].filter(Boolean).join(' '))+'" '+(done?'checked':'')+'><span class="date">'+esc(done)+'</span></label></td>';
         }).join('')+'</tr>';
     }).join('');
-    return '<section class="panel"><h2>'+title+'</h2><div class="table-wrap" tabindex="0" aria-label="'+title+'"><table><thead><tr><th scope="col" class="person-item">負責人／清潔項目</th>'+(group==='monthly'?'<th scope="col">預計完成日期</th>':'')+headers+'</tr></thead><tbody>'+(rows||'<tr><td colspan="'+(1+periods.length+(group==='monthly'?1:0))+'" class="empty">尚未設定清潔項目</td></tr>')+'</tbody></table></div></section>';
+    return '<section class="panel"><h2>'+title+'</h2><div class="table-wrap" tabindex="0" aria-label="'+title+'"><table><thead><tr><th scope="col" class="person-item">清潔項目</th>'+(group==='monthly'?'<th scope="col">預計完成日期</th>':'')+headers+'</tr></thead><tbody>'+(rows||'<tr><td colspan="'+(1+periods.length+(group==='monthly'?1:0))+'" class="empty">尚未設定清潔項目</td></tr>')+'</tbody></table></div></section>';
   }).join('');
 }
 function renderEditor(){
   const editor=$('editor');editor.hidden=!editing;$('edit').textContent=editing?'完成編輯':'編輯';
   if(!editing)return;
-  const personCard=(group,person)=>'<div class="person" data-drop="'+person.id+'" data-group="'+group+'"><div class="person-head"><input aria-label="負責人姓名" placeholder="負責人姓名" value="'+esc(person.name)+'" data-person="'+person.id+'" data-group="'+group+'"><button data-assign="'+person.id+'" data-group="'+group+'">分派所選項目</button></div><div class="chips">'+person.items.map(itemId=>{
-    const item=sheet.items.find(entry=>entry.id===itemId);
-    return '<span class="chip">'+esc(item.name)+' <button class="remove" data-remove="'+itemId+'" data-person-id="'+person.id+'" data-group="'+group+'" aria-label="移除 '+esc(item.name)+' 的分派">×</button></span>';
-  }).join('')+'</div></div>';
-  editor.innerHTML='<h2>編輯清潔項目與分派</h2><p class="muted">把項目拖到同頻率的人員框，或先點選項目，再按「分派所選項目」。</p><div class="catalog">'+
-    Object.entries(groups).map(([group,title])=>'<form data-add-item="'+group+'"><strong>'+title+'</strong><div class="chips">'+sheet.items.filter(item=>item.group===group).map(item=>'<span class="chip"><button type="button" draggable="true" data-pick="'+item.id+'" aria-pressed="'+(picked===item.id)+'">'+esc(item.name)+'</button><button type="button" data-rename-item="'+item.id+'" aria-label="改名 '+esc(item.name)+'">改名</button><button type="button" class="remove" data-delete-item="'+item.id+'" aria-label="刪除 '+esc(item.name)+'">×</button></span>').join('')+'</div><input name="item" maxlength="80" required aria-label="新增'+title+'項目" placeholder="清潔項目"><button>新增項目</button></form>').join('')+
-    '</div><div class="assign">'+Object.entries(groups).map(([group,title])=>'<section class="editor-group"><div class="person-head"><strong>'+title+'</strong><button data-new-person="'+group+'">新增負責人</button></div>'+sheet.people[group].map(person=>personCard(group,person)).join('')+'</section>').join('')+'</div>';
+  editor.innerHTML='<h2>編輯清潔項目</h2><div class="catalog solo-catalog">'+Object.entries(groups).map(([group,title])=>
+    '<form data-add-item="'+group+'"><strong>'+title+'</strong>'+
+    sheet.items.filter(item=>item.group===group).map(item=>
+      '<div class="solo-row"><input data-name-item="'+item.id+'" aria-label="'+esc(item.name)+'的名稱" maxlength="80" value="'+esc(item.name)+'"><button type="button" class="remove" data-delete-item="'+item.id+'" aria-label="刪除 '+esc(item.name)+'">×</button></div>'
+    ).join('')+
+    '<div class="solo-add"><input name="item" maxlength="80" aria-label="新增'+title+'項目" placeholder="新清潔項目"><button type="submit">新增</button></div></form>'
+  ).join('')+'</div>';
 }
 function render(){renderHistory();renderTables();renderEditor()}
 function changed(){dirty=true;status('有未儲存的變更。')}
-function assign(itemId,group,personId){
-  const item=sheet.items.find(item=>item.id===itemId);
-  const person=sheet.people[group]?.find(person=>person.id===personId);
-  if(!item||!person||item.group!==group){status('請選擇同一打掃頻率的清潔項目。');return}
-  if(!person.items.includes(itemId)){person.items.push(itemId);changed()}
-  picked=null;renderTables();renderEditor();
-}
+$('editor').addEventListener('change',event=>{
+  const input=event.target;
+  const item=sheet.items.find(entry=>entry.id===input.dataset.nameItem);
+  if(!item)return;
+  const name=input.value.trim();
+  if(name&&name!==item.name){item.name=name;changed();renderTables()}
+  input.value=item.name;
+});
 $('editor').addEventListener('submit',event=>{
   event.preventDefault();
-  const name=event.target.elements.item.value.trim();
-  if(!name)return;
-  sheet.items.push({id:id(),name,group:event.target.dataset.addItem});changed();render();
+  const form=event.target;
+  if(event.submitter?.type!=='submit')return;
+  const name=form.elements.item.value.trim();
+  if(!name){form.elements.item.focus();return}
+  sheet.items.push({id:id(),name,group:form.dataset.addItem});changed();render();
+});
+$('editor').addEventListener('keydown',event=>{
+  if(event.key==='Enter'&&event.target.dataset.nameItem){event.preventDefault();event.target.blur()}
 });
 $('editor').addEventListener('click',event=>{
-  const button=event.target.closest('button');if(!button)return;
-  const data=button.dataset;
-  if(data.pick){picked=picked===data.pick?null:data.pick;for(const choice of $('editor').querySelectorAll('[data-pick]'))choice.setAttribute('aria-pressed',String(choice.dataset.pick===picked));return}
-  if(data.renameItem){
-    const item=sheet.items.find(entry=>entry.id===data.renameItem);
-    if(!item)return;
-    const name=prompt('清潔項目名稱',item.name)?.trim();
-    if(!name||name===item.name)return;
-    item.name=name.slice(0,80);
-    changed();render();return;
-  }
-  if(data.assign){assign(picked,data.group,data.assign);return}
-  if(data.newPerson)sheet.people[data.newPerson].push({id:id(),name:'',items:[]});
-  else if(data.remove){
-    const person=sheet.people[data.group].find(person=>person.id===data.personId);
-    person.items=person.items.filter(itemId=>itemId!==data.remove);
-  }else if(data.deleteItem){
-    if(!confirm('確定從這個月份刪除此清潔項目？'))return;
-    sheet.items=sheet.items.filter(item=>item.id!==data.deleteItem);
-    for(const person of Object.values(sheet.people).flat())person.items=person.items.filter(itemId=>itemId!==data.deleteItem);
-    if(picked===data.deleteItem)picked=null;
-  }else return;
+  const itemId=event.target.closest('[data-delete-item]')?.dataset.deleteItem;
+  if(!itemId||!confirm('確定從這個月份刪除此清潔項目？'))return;
+  sheet.items=sheet.items.filter(item=>item.id!==itemId);
+  for(const person of Object.values(sheet.people).flat())person.items=person.items.filter(id=>id!==itemId);
   changed();render();
-});
-$('editor').addEventListener('input',event=>{
-  const {person,group}=event.target.dataset;
-  if(!person)return;
-  sheet.people[group].find(entry=>entry.id===person).name=event.target.value;
-  changed();renderTables();
-});
-$('editor').addEventListener('dragstart',event=>{
-  if(event.target.dataset.pick)event.dataTransfer.setData('text/plain',event.target.dataset.pick);
-});
-$('editor').addEventListener('dragover',event=>{if(event.target.closest('[data-drop]'))event.preventDefault()});
-$('editor').addEventListener('drop',event=>{
-  const target=event.target.closest('[data-drop]');if(!target)return;
-  event.preventDefault();assign(event.dataTransfer.getData('text/plain'),target.dataset.group,target.dataset.drop);
 });
 $('tables').addEventListener('change',event=>{
   const input=event.target,{check,plan}=input.dataset;
@@ -175,7 +149,7 @@ function updateMonthButton(){
 $('new-month').addEventListener('input',updateMonthButton);
 $('create').onclick=()=>openMonth($('new-month').value);
 $('history').onchange=event=>{if(event.target.value)openMonth(event.target.value)};
-$('edit').onclick=()=>{editing=!editing;picked=null;renderEditor();if(editing)$('editor').scrollIntoView({block:'start'})};
+$('edit').onclick=()=>{editing=!editing;renderEditor();if(editing)$('editor').scrollIntoView({block:'start'})};
 $('save').onclick=()=>{
   const updated={...library,[month]:structuredClone(sheet)};
   try{localStorage.setItem(key,JSON.stringify(updated));library=updated;dirty=false;renderHistory();status(month+' 已儲存。')}
