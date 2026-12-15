@@ -101,7 +101,7 @@ function renderEditor(){
     return '<span class="chip">'+esc(item.name)+' <button class="remove" data-remove="'+itemId+'" data-person-id="'+person.id+'" data-group="'+group+'" aria-label="移除 '+esc(item.name)+' 的分派">×</button></span>';
   }).join('')+'</div></div>';
   editor.innerHTML='<h2>編輯清潔項目與分派</h2><p class="muted">把項目拖到同頻率的人員框，或先點選項目，再按「分派所選項目」。</p><div class="catalog">'+
-    Object.entries(groups).map(([group,title])=>'<form data-add-item="'+group+'"><strong>'+title+'</strong><div class="chips">'+sheet.items.filter(item=>item.group===group).map(item=>'<span class="chip"><button type="button" draggable="true" data-pick="'+item.id+'" aria-pressed="'+(picked===item.id)+'">'+esc(item.name)+'</button><button type="button" class="remove" data-delete-item="'+item.id+'" aria-label="刪除 '+esc(item.name)+'">×</button></span>').join('')+'</div><input name="item" maxlength="80" required aria-label="新增'+title+'項目" placeholder="清潔項目"><button>新增項目</button></form>').join('')+
+    Object.entries(groups).map(([group,title])=>'<form data-add-item="'+group+'"><strong>'+title+'</strong><div class="chips">'+sheet.items.filter(item=>item.group===group).map(item=>'<span class="chip"><button type="button" draggable="true" data-pick="'+item.id+'" aria-pressed="'+(picked===item.id)+'">'+esc(item.name)+'</button><button type="button" data-rename-item="'+item.id+'" aria-label="改名 '+esc(item.name)+'">改名</button><button type="button" class="remove" data-delete-item="'+item.id+'" aria-label="刪除 '+esc(item.name)+'">×</button></span>').join('')+'</div><input name="item" maxlength="80" required aria-label="新增'+title+'項目" placeholder="清潔項目"><button>新增項目</button></form>').join('')+
     '</div><div class="assign">'+Object.entries(groups).map(([group,title])=>'<section class="editor-group"><div class="person-head"><strong>'+title+'</strong><button data-new-person="'+group+'">新增負責人</button></div>'+sheet.people[group].map(person=>personCard(group,person)).join('')+'</section>').join('')+'</div>';
 }
 function render(){renderHistory();renderTables();renderEditor()}
@@ -123,6 +123,14 @@ $('editor').addEventListener('click',event=>{
   const button=event.target.closest('button');if(!button)return;
   const data=button.dataset;
   if(data.pick){picked=picked===data.pick?null:data.pick;for(const choice of $('editor').querySelectorAll('[data-pick]'))choice.setAttribute('aria-pressed',String(choice.dataset.pick===picked));return}
+  if(data.renameItem){
+    const item=sheet.items.find(entry=>entry.id===data.renameItem);
+    if(!item)return;
+    const name=prompt('清潔項目名稱',item.name)?.trim();
+    if(!name||name===item.name)return;
+    item.name=name.slice(0,80);
+    changed();render();return;
+  }
   if(data.assign){assign(picked,data.group,data.assign);return}
   if(data.newPerson)sheet.people[data.newPerson].push({id:id(),name:'',items:[]});
   else if(data.remove){
